@@ -1,0 +1,52 @@
+# RoadRunner 站点配置
+#
+# 这个文件属于项目（随 composer create-project 落到站点根），不属于运行环境：
+# xqkeji/rr-xqkeji 镜像的 CMD 是 `rr serve -c /var/www/html/.rr.yaml`，容器把站点根挂到
+# /var/www/html，所以每个站点自带一份配置、一个 rr 进程。
+#
+# 为什么不能一个 rr 进程服务多个站点：http 插件在 RR 的 container/plugins.go 里只注册一次，
+# Init() 只读 `http` 这一个配置段，endure 容器也没有具名实例机制，`http.<名字>:` 这种写法
+# 不会被解析。一个 rr = 一个 http pool = 一个站点。
+version: '3'
+
+server:
+  # -d display_errors=0 不能省：worker 是纯 cli 进程，一旦有字节写进 stdout（含 display_errors
+  # 打出来的 warning），本轮 headers_sent() 永久为 true，session_start 自己就失败。
+  command: "php -d display_errors=0 /var/www/html/psr-worker.php"
+  # 进 worker 的环境变量默认是空 map，框架要读的键在这里显式列出
+  env:
+    XQ_ENV: "production"
+
+http:
+  # 只监听容器网段，由宿主 nginx 反代，不发布宿主机端口
+  # 0.0.0.0 不能写成 127.0.0.1：官方样例默认是 127.0.0.1，容器里那样绑外面进不来
+  address: 0.0.0.0:8080
+
+  pool:
+    # 0 表示取逻辑 CPU 数，这里给固定值和 php-fpm 侧的默认 pm.max_children 对齐
+    num_workers: 4
+    # worker 常驻，PHP 的 RSHUTDOWN 不会每请求触发；靠处理满 1024 个请求后重启兜住
+    # 跨请求残留与内存增长。0 = 不限制，生产不要留 0
+    max_jobs: 1024
+    supervisor:
+      # 软限：单个 worker 存活超过 ttl 就回收。0 = 不看存活时间，交给 max_jobs
+      ttl: 0s
+      # 软限：空闲超过该值就回收。默认 0（样例里给的是 10s）——低流量站点设成 10s
+      # 等于每个请求都重新冷启动，白搭常驻
+      idle_ttl: 0s
+      # 软限：单 worker RSS 超过该值（MB）就回收，配合 max_jobs 兜住异常增长
+      max_worker_memory: 256
+      # 硬限：单个请求跑满该值直接杀 worker，防止一处卡死占住整个 pool。
+      # 必须不小于宿主 nginx 站点配置里的 proxy_read_timeout（add-site.sh / win.bat 生成的是
+      # 300s，与 http 级 fastcgi_read_timeout 同值）：RR 先杀，nginx 拿到的是半截响应；
+      # nginx 先超时，worker 还在白跑这一单、占住一个名额
+      exec_ttl: 300s
+
+  uploads:
+    # multipart 分片的落点。默认取容器 $TEMP（/tmp），跟站点无关、也不好按项目清理；
+    # 框架的 UploadedFile::storeFile 是复制不是 rename，源文件不会被自动删，所以放进
+    # runtime/ 里随项目一起管
+    dir: /var/www/html/runtime/rr-uploads
+    # 默认拒绝 .php/.exe/.bat；这里补上框架可能落地脚本的后缀。
+    # 注意这是 RR 侧的守卫，不替代框架自己的后缀白名单
+    forbid: [".php", ".phtml", ".php5", ".phar", ".exe", ".bat", ".sh"]

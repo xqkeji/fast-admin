@@ -5,6 +5,7 @@
 /resource/**
 /vendor/**
 /runtime/session/**
+/runtime/rr-uploads/**
 /www/asset/**
 /www/upload/**
 !/www/asset/.gitkeep

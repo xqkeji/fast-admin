@@ -18,6 +18,8 @@
 		"post-create-project-cmd":"xqkeji\\app\\composer\\Install::postCreate"
     },
     "require": {
+		"php": ">=8.5",
+        "roadrunner/http": "^4.2",
         "xqkeji/xq-app-admin": "^1.0"
     },
     "config": {

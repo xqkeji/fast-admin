@@ -111,10 +111,17 @@ class Install
         $root_path=self::getRootPath();
         $runtime_path=$root_path.DIRECTORY_SEPARATOR.'runtime';
         $session_path=$runtime_path.DIRECTORY_SEPARATOR.'session';
+        //RoadRunner 的 multipart 临时目录（.rr.yaml 的 http.uploads.dir），仓库里不带，安装时建
+        $rr_upload_path=$runtime_path.DIRECTORY_SEPARATOR.'rr-uploads';
         $upload_path=$root_path.DIRECTORY_SEPARATOR.'www'.DIRECTORY_SEPARATOR.'upload';
         $assets_path=$root_path.DIRECTORY_SEPARATOR.'www'.DIRECTORY_SEPARATOR.'asset';
         chmod($runtime_path,0777);
         chmod($session_path,0777);
+        if(!is_dir($rr_upload_path))
+        {
+            mkdir($rr_upload_path,0777,true);
+        }
+        chmod($rr_upload_path,0777);
         chmod($upload_path,0777);
         chmod($assets_path,0777);
     }
