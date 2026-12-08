@@ -66,20 +66,8 @@ while (($req = $http->waitRequest()) !== null) {
         $status  = http_response_code() ?: 200;    // 返回对象的 getStatusCode() 恒为 200，真状态在 SAPI 侧
         $headers = $resp->getHeaders();            // 已是 name=>list<string>，respond 直接吃
         $body    = (string) $resp->getBody();      // 正文在对象里；run() 那条 echo+send 出口不适用
-
-        // fpm 下 session_start() 顺带经 SAPI 发出的三个禁缓存头，cli 里一个都没有，登录态页面会被
-        // 浏览器缓存。框架自己设过同名头的（验证码图、文件下载）以框架为准，这里只补空缺。
-        // X-Powered-By 不补：fpm 那句是 PHP 版本泄露，rr 少它是改进不是差距。
-        if (session_status() === PHP_SESSION_ACTIVE) {
-            $have = array_change_key_case($headers, CASE_LOWER);
-            foreach (['Expires'       => 'Thu, 19 Nov 1981 08:52:00 GMT',
-                      'Cache-Control' => 'no-store, no-cache, must-revalidate',
-                      'Pragma'        => 'no-cache'] as $name => $value) {
-                if (!isset($have[strtolower($name)])) {
-                    $headers[$name] = [$value];
-                }
-            }
-        }
+        // 会话的落盘与三个禁缓存头都由 App::handle() 在本轮末尾负责（fpm 下这三个头是 PHP
+        // 会话模块自己发的）；X-Powered-By 不补：fpm 那句是 PHP 版本泄露，rr 少它是改进不是差距
     } catch (\Throwable $e) {
         while (ob_get_level() > $level) {
             ob_end_clean();
