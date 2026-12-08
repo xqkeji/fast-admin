@@ -20,6 +20,7 @@ use Spiral\RoadRunner\Http\Request as RrRequest;
 use Spiral\RoadRunner\Worker;                     // roadrunner/worker >= 3.8（2.x 时代同名类在 spiral/roadrunner）
 use xqkeji\App;
 use xqkeji\http\Request as XqRequest;
+use xqkeji\session\Manager as SessionManager;
 
 // 与 www/index.php:2,4 同值：改那里要改这里，否则常驻与 FPM 两条路的时区和异常详略有差
 date_default_timezone_set('Asia/Shanghai');
@@ -69,6 +70,12 @@ while (($req = $http->waitRequest()) !== null) {
         // 会话的落盘与三个禁缓存头都由 App::handle() 在本轮末尾负责（fpm 下这三个头是 PHP
         // 会话模块自己发的）；X-Powered-By 不补：fpm 那句是 PHP 版本泄露，rr 少它是改进不是差距
     } catch (\Throwable $e) {
+        // 异常从 App::handle() 里逃出来时，它末尾的 Manager::endRound() 被整段跳过：worker 里没有
+        // FPM 那个"请求关闭自动写回"，本轮 read() 取到的会话排他锁就一直攥在这个进程里。
+        // 持锁的 worker 之后可能一直空闲，同会话的请求落到别的 worker 上就要自旋满 10 秒再抛
+        // Unable to lock（实测 /favicon.ico 也走会话，也跟着一起 500）。要等这个 worker 恰好
+        // 再接到一次请求，才由下一轮开头的 App::reset() 顺手把锁放掉。
+        SessionManager::endRound();
         while (ob_get_level() > $level) {
             ob_end_clean();
         }
@@ -127,7 +134,80 @@ function hydrateServer(RrRequest $req, array $base): array
         }
     }
 
+    // fpm 的 REMOTE_ADDR 是客户端（nginx 的 fastcgi_params 把 $remote_addr 传进来了），rr 的却是直连
+    // 对端＝本站的 nginx 容器。框架的 getClientAddress() 只读 REMOTE_ADDR，所以不折这一步，IP 白名单、
+    // 登录日志的 IP 列、封 IP 拿到的全是网关地址。
+    $forwarded = forwardedClientIp($req->headers, peerIsTrusted($req->getRemoteAddr()));
+    if ($forwarded !== null) {
+        $server['REMOTE_ADDR'] = $forwarded;
+    }
+
     return $server;
+}
+
+/**
+ * 直连对端是否落在可信代理网段（XQ_TRUSTED_PROXIES，逗号分隔的 IPv4 CIDR）。
+ * 没配、配错、对端非 IPv4 一律判不可信——不可信时转发头由客户端自己发，采信等于绕过白名单
+ */
+function peerIsTrusted(string $peer): bool
+{
+    $list = getenv('XQ_TRUSTED_PROXIES');
+    if ($list === false || trim($list) === '') {
+        return false;
+    }
+
+    // RR 给的是纯 IP，但换个传输层可能带端口，去掉再比
+    $peer = preg_replace('#:\d+$#', '', $peer);
+    if (filter_var($peer, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) === false) {
+        return false;
+    }
+
+    foreach (explode(',', $list) as $cidr) {
+        if (inCidr($peer, trim($cidr))) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function inCidr(string $ip, string $cidr): bool
+{
+    if ($cidr === '' || !preg_match('#^(\d+\.\d+\.\d+\.\d+)/(\d{1,2})$#', $cidr, $m) || (int) $m[2] > 32) {
+        return false;
+    }
+
+    $mask = -1 << (32 - (int) $m[2]);
+
+    return (ip2long($ip) & $mask) === (ip2long($m[1]) & $mask);
+}
+
+/**
+ * 取 nginx 转来的真实客户端地址：X-Real-IP 是单值优先，否则取 X-Forwarded-For 最左一个
+ * （多级代理会拼成 "客户端, 代理1, …"）。头名大小写不保证，和 forwardedProto 一样按名扫
+ */
+function forwardedClientIp(array $headers, bool $trusted): ?string
+{
+    if (!$trusted) {
+        return null;
+    }
+
+    foreach (['x-real-ip', 'x-forwarded-for'] as $want) {
+        foreach ($headers as $name => $values) {
+            if (strcasecmp((string) $name, $want) !== 0) {
+                continue;
+            }
+
+            $line = is_array($values) ? implode(',', $values) : (string) $values;
+            $ip   = trim(explode(',', $line)[0]);
+
+            if (filter_var($ip, FILTER_VALIDATE_IP) !== false) {
+                return $ip;
+            }
+        }
+    }
+
+    return null;
 }
 
 /**

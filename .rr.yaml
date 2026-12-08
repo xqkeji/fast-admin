@@ -12,10 +12,22 @@ version: '3'
 server:
   # -d display_errors=0 不能省：worker 是纯 cli 进程，一旦有字节写进 stdout（含 display_errors
   # 打出来的 warning），本轮 headers_sent() 永久为 true，session_start 自己就失败。
-  command: "php -d display_errors=0 /var/www/html/psr-worker.php"
+  # 代价是 fatal 也一起看不见了——worker 崩掉时 rr 只留 `exit status 255` 和 `Network: EOF`，
+  # 这次的 Cannot redeclare class 就是靠临时去掉 display_errors 才抓到的。所以错误另落一份文件。
+  # /home/log 是 add-site.sh / win.bat 给 rr-<站点> 固定挂载的 log/php（与 xqkeji fpm 容器对齐），
+  # 宿主直接能看；多个站点同写这个文件名也不混——每条错误带绝对脚本路径，路径里的站点根就是站点名。
+  # 不要用 error_log=stderr：本容器的 PHP 不认这个魔法值，实测它按相对路径打开工作目录下的
+  # 同名文件，等于在站点根甩出一个名为 stderr 的落地文件。
+  command: "php -d display_errors=0 -d log_errors=1 -d error_log=/home/log/rr-error.log /var/www/html/psr-worker.php"
   # 进 worker 的环境变量默认是空 map，框架要读的键在这里显式列出
   env:
     XQ_ENV: "production"
+    # rr 给 worker 的 remoteAddr 是直连对端，在 dnmmp 里就是 nginx 容器（172.0.0.2），不像 fpm 那样
+    # 是客户端地址；psr-worker.php 只在直连对端落在本表内时，才把 X-Real-IP / X-Forwarded-For 折回
+    # $_SERVER['REMOTE_ADDR']（实测 RR 自带的 http.trustedSubnets 不会把转发来的 IP 交给 worker，
+    # 两条拼法都试过：getRemoteAddr() 始终是对端）。留空＝谁都不信，REMOTE_ADDR 保持对端地址。
+    # 注意 172.0.0.0/24 不在 RFC1918 的 172.16.0.0/12 里，私网判定覆盖不到它，必须显式列。
+    XQ_TRUSTED_PROXIES: "172.0.0.0/24"
 
 http:
   # 只监听容器网段，由宿主 nginx 反代，不发布宿主机端口
