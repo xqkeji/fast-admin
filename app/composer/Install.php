@@ -138,8 +138,8 @@ class Install
         }
         $windows=DIRECTORY_SEPARATOR==='\\';
         $dir=$root;
-        //逐级向上直到文件系统根，用最近的那个环境：项目一般建在 www/ 或 www/default/ 下，
-        //写死层数会漏掉更深的目录。
+        //逐级向上直到文件系统根，用最近的那个环境：按约定项目建在 www/ 下（www/default 是默认站点根，
+        //不放项目），写死层数会漏掉更深的目录。
         while(($parent=dirname($dir))!==$dir)
         {
             $dir=$parent;

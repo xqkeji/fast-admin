@@ -19,7 +19,7 @@ fast-admin 依赖新齐低代码开发框架（xqkeji）的 PHP 扩展，并需�
 
 3、日常启动与停止：`start.bat` 启动服务，`stop.bat` 停止服务。需要开机自启时，用 `install_service.bat` 注册为 Windows 服务，`uninstall_service.bat` 卸载。
 
-4、站点目录为 `www\default\`，项目创建到该目录下即可（见下方“创建项目”）。
+4、站点目录为 `www\`：项目建到 `www\<项目名>\` 即可（见下方“创建项目”）。`www\default\` 是默认站点根，对应 `https://localhost/` 与 `https://127.0.0.1/`，不要往里放项目——那样同一份代码会被默认站点再服务一遍。
 
 5、常用配置文件：
 
@@ -74,7 +74,7 @@ dnmmp 根目录下的 `www` 已挂载进容器（容器内为 `/home/www`），�
 **Windows（wnmmp）**：composer 已在环境变量中，进入站点目录后直接创建项目：
 
 ``` bat
-cd /d D:\wnmmp\www\default
+cd /d D:\wnmmp\www
 composer create-project xqkeji/fast-admin app1
 ```
 
@@ -107,7 +107,7 @@ exit
 
 ### 自动登记（dnmmp / wnmmp）
 
-`composer create-project` 结束时会自动登记本地站点：从项目目录逐级向上找环境根目录（`www/`、`www/default/` 或更深的子目录都能找到），命中 wnmmp 的 `bin\add-site.bat`、dnmmp 的 `win.bat`（Windows）或 `bin/add-site.sh`（Linux / macOS）就执行，由环境脚本完成三件事：
+`composer create-project` 结束时会自动登记本地站点：从项目目录逐级向上找环境根目录（按约定项目在 `www/` 下，放得更深也能找到），命中 wnmmp 的 `bin\add-site.bat`、dnmmp 的 `win.bat`（Windows）或 `bin/add-site.sh`（Linux / macOS）就执行，由环境脚本完成三件事：
 
 1. 生成 `etc/nginx/conf.d/<项目名>.conf`：443 ssl、`server_name <项目名>.xqkeji.dev`、root 指向项目的 `www` 目录、PHP 转发按环境写好（dnmmp 为 `172.0.0.10:9000`，wnmmp 为 `php_processes`），并带上 `asset/`、`upload/` 目录禁止执行 PHP 的规则。
 2. 在宿主机 hosts 追加 `127.0.0.1 <项目名>.xqkeji.dev`。Windows 写 hosts 需要管理员权限，脚本会自动弹一次 UAC。
@@ -123,7 +123,7 @@ exit
 # dnmmp（Windows）
 win.bat site app1 "D:\dnmmp\www\app1"
 # wnmmp（Windows）
-bin\add-site.bat app1 "D:\wnmmp\www\default\app1"
+bin\add-site.bat app1 "D:\wnmmp\www\app1"
 ```
 
 登记完成后浏览器访问 https://app1.xqkeji.dev/admin 即可进入管理后台，http 地址会被 301 跳到 https。

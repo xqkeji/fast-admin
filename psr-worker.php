@@ -32,6 +32,14 @@ const FRONT_CONTROLLER = APP_ROOT . DIRECTORY_SEPARATOR . 'www' . DIRECTORY_SEPA
 
 require APP_ROOT . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
 
+// RR 不会自动建 multipart 的落盘目录（.rr.yaml 里 http.uploads.dir，改那里要改这里）。缺目录时
+// 上传请求照样返回 200，文件却被丢掉，只在 RR 日志留一行 error opening the file。composer 钩子建的那次
+// 会被 runtime 清理或老项目升级漏掉，所以 worker 起进程时再兜一次。
+$rrUploads = APP_ROOT . DIRECTORY_SEPARATOR . 'runtime' . DIRECTORY_SEPARATOR . 'rr-uploads';
+if (!is_dir($rrUploads) && !@mkdir($rrUploads, 0777, true) && !is_dir($rrUploads)) {
+    error_log('[psr-worker] 建不出上传临时目录 ' . $rrUploads . '，上传会静默丢文件：请手工创建并给写权限');
+}
+
 $http = new HttpWorker(Worker::create());
 $baseServer = $_SERVER;   // CLI 快照：每轮从它派生，上一轮的请求级键不残留
 
@@ -48,14 +56,30 @@ while (($req = $http->waitRequest()) !== null) {
         // 顺序不可换：App::reset() 里的 xqkeji_request_initializer() 从 $_SERVER 重算
         // xq_http_host / xq_server_name / xq_request_time(_float)，早跑一步就是把上一轮再算一遍
         App::reset();
-        new App();                               // 构造期把实例绑进 App::$_app
-        XqRequest::setBodyInput($req->body);     // 纯 cli 下 php://input 恒空
+        $app = new App();                          // 构造期把实例绑进 App::$_app
+        XqRequest::setBodyInput($req->body);       // 纯 cli 下 php://input 恒空
+        http_response_code(200);                   // CLI 不重置该值，不复位就会把上一轮的 302 带进本轮
 
-        $psr     = App::handle(APP_ROOT);        // 必须显式传根：不传会拿 xq_script_filename 推，
-                                                 // 那是 worker 文件自己的位置，dirname(,2) 不是 app 根
-        $status  = $psr->getStatusCode();
-        $headers = $psr->getHeaders();           // 已是 name=>list<string>，respond 直接吃
-        $body    = (string) $psr->getBody();     // Stream::__toString 先 rewind 再读
+        $resp    = $app->handle(APP_ROOT);         // 实例方法：静态调用报 Non-static method
+                                                   // 根要显式传，不传会用 xq_script_filename 推，
+                                                   // 那是 worker 文件自己的位置，dirname(,2) 不是 app 根
+        $status  = http_response_code() ?: 200;    // 返回对象的 getStatusCode() 恒为 200，真状态在 SAPI 侧
+        $headers = $resp->getHeaders();            // 已是 name=>list<string>，respond 直接吃
+        $body    = (string) $resp->getBody();      // 正文在对象里；run() 那条 echo+send 出口不适用
+
+        // fpm 下 session_start() 顺带经 SAPI 发出的三个禁缓存头，cli 里一个都没有，登录态页面会被
+        // 浏览器缓存。框架自己设过同名头的（验证码图、文件下载）以框架为准，这里只补空缺。
+        // X-Powered-By 不补：fpm 那句是 PHP 版本泄露，rr 少它是改进不是差距。
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $have = array_change_key_case($headers, CASE_LOWER);
+            foreach (['Expires'       => 'Thu, 19 Nov 1981 08:52:00 GMT',
+                      'Cache-Control' => 'no-store, no-cache, must-revalidate',
+                      'Pragma'        => 'no-cache'] as $name => $value) {
+                if (!isset($have[strtolower($name)])) {
+                    $headers[$name] = [$value];
+                }
+            }
+        }
     } catch (\Throwable $e) {
         while (ob_get_level() > $level) {
             ob_end_clean();
