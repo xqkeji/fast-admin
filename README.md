@@ -178,6 +178,12 @@ sudo docker restart nginx
 重启后，就可以通过浏览器输入地址：http://app1.xqkeji.dev/admin 就可以访问到该管理后台了。
 同时http://app1.xqkeji.dev/默认访问管理后台的主页面，如果要修改或取消该路由，请修改app/example/config/router.php的路由配置。
 
+## 发布与 CHANGELOG
+
+- 发布走 `bin/release.sh`（开发工具，不参与站点运行）：按提交记录生成 `CHANGELOG.md` 的版本段落 → 提交 → 打标签 → 推送。不带参数即在最近标签上 patch +1（`v1.1.11` → `v1.1.12`）；`--dry-run` 只打印段落，`--regen` 按全部历史标签重建整份文件。
+- git 没有 pre-tag 钩子，能在建标签前中止的只有 reference-transaction（git>=2.34）。`.githooks/reference-transaction` 用的就是它：手工 `git tag v1.1.12` 时，被标提交的 `CHANGELOG.md` 里没有 `## v1.1.12` 段落就拒绝，提示改跑 `bin/release.sh v1.1.12`。脚本首次运行会自动 `git config core.hooksPath .githooks`。
+- 提交标题的头一句就是 changelog 正文，写成「主题：做了什么；为什么」，`feat`/`fix`/`docs` 前缀会自动分组。
+
 ## 许可协议（双重授权）
 
 本项目采用**双重授权**模式，您可任选其一：

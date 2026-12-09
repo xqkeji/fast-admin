@@ -1,0 +1,8 @@
+# 只锁两类文件的换行：shell 脚本与 git 钩子必须是 LF。
+#
+# 本机 core.autocrlf=true，没有规则时检出会把 LF 换成 CRLF。这两个文件是给 sh
+# 解释的（发布走 bin/release.sh，打标签走 .githooks/reference-transaction，
+# Windows 上由 Git for Windows 自带的 bash 执行），带上 \r 就直接失效。
+# 其余文件（php 等）不加规则，保持各平台 autocrlf 的原有行为，避免整仓重规范化。
+*.sh text eol=lf
+.githooks/* text eol=lf
