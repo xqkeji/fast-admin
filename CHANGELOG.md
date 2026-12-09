@@ -9,21 +9,24 @@
 
 - 新增发布脚本 bin/release.sh 与 .githooks/reference-transaction：打标签自动更新 CHANGELOG (`765970c`)
 
+### 修复
+
+- worker 异常轮次补会话收尾，真实客户端 IP 折回 REMOTE_ADDR (`50dcf34`)
+- 插入新段落时保留下一个版本标题 (`1ea377a`)
+
 ### 文档
 
 - 重建 CHANGELOG（按全部历史标签） (`3baae1a`)
 
 ### 其他
 
-- fix(rr): worker 异常轮次补会话收尾，真实客户端 IP 折回 REMOTE_ADDR (`50dcf34`)
 - .rr.yaml 的四处运行环境相关值改成 ${VAR:-容器默认}，同一份骨架文件容器与宿主通用 (`d0a5e0b`)
-- fix(release): 插入新段落时保留下一个版本标题 (`1ea377a`)
 
 ## v1.1.11 - 2026-12-08
 
-### 修复
+### 变更
 
-- refactor(rr): 会话禁缓存头的补齐归框架，入口不再自己发 (`544fe9b`)
+- 会话禁缓存头的补齐归框架，入口不再自己发 (`544fe9b`)
 
 ## v1.1.10 - 2026-12-08
 
@@ -33,9 +36,9 @@
 
 ## v1.1.9 - 2026-12-07
 
-### 其他
+### 新增
 
-- feat(rr): 项目根提供 RoadRunner 桥接与站点配置，支持常驻模式跑在 nginx 反代之后 (`ab6dfed`)
+- 项目根提供 RoadRunner 桥接与站点配置，支持常驻模式跑在 nginx 反代之后 (`ab6dfed`)
 
 ## v1.1.8 - 2026-11-18
 
