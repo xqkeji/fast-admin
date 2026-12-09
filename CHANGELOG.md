@@ -3,6 +3,22 @@
 按版本记录本项目的变更，新版本在上。
 段落由 `bin/release.sh` 在打标签时按提交记录自动生成，需要补充说明可以直接改这个文件。
 
+## v1.1.12 - 2026-12-09
+
+### 新增
+
+- 新增发布脚本 bin/release.sh 与 .githooks/reference-transaction：打标签自动更新 CHANGELOG (`765970c`)
+
+### 文档
+
+- 重建 CHANGELOG（按全部历史标签） (`3baae1a`)
+
+### 其他
+
+- fix(rr): worker 异常轮次补会话收尾，真实客户端 IP 折回 REMOTE_ADDR (`50dcf34`)
+- .rr.yaml 的四处运行环境相关值改成 ${VAR:-容器默认}，同一份骨架文件容器与宿主通用 (`d0a5e0b`)
+- fix(release): 插入新段落时保留下一个版本标题 (`1ea377a`)
+
 ## v1.1.11 - 2026-12-08
 
 ### 修复
