@@ -7,6 +7,12 @@
 # 为什么不能一个 rr 进程服务多个站点：http 插件在 RR 的 container/plugins.go 里只注册一次，
 # Init() 只读 `http` 这一个配置段，endure 容器也没有具名实例机制，`http.<名字>:` 这种写法
 # 不会被解析。一个 rr = 一个 http pool = 一个站点。
+#
+# 下面四个 `${变量:-默认值}` 是本文件里唯一与运行环境有关的地方：RR 的配置插件会把整份配置
+# 里的 `${VAR}` / `$VAR` 用环境变量替换，并支持 `${VAR:-默认}` 写法（roadrunner-server/config
+# 的 expand.go）。默认值就是容器形态，所以 **dnmmp 不用带任何变量**；宿主直跑（wnmmp / lnmp）
+# 时由启动方设 RR_COMMAND、RR_ADDRESS、RR_RPC_LISTEN、RR_UPLOADS_DIR 四个环境变量，
+# 同一份文件两种形态通用，环境侧不需要生成或改写配置文件。
 version: '3'
 
 server:
@@ -18,7 +24,9 @@ server:
   # 宿主直接能看；多个站点同写这个文件名也不混——每条错误带绝对脚本路径，路径里的站点根就是站点名。
   # 不要用 error_log=stderr：本容器的 PHP 不认这个魔法值，实测它按相对路径打开工作目录下的
   # 同名文件，等于在站点根甩出一个名为 stderr 的落地文件。
-  command: "php -d display_errors=0 -d log_errors=1 -d error_log=/home/log/rr-error.log /var/www/html/psr-worker.php"
+  # 宿主直跑时把 RR_COMMAND 设成完整命令行（php 用绝对路径，error_log 指到环境的日志目录、
+  # 脚本指到站点根的真实 psr-worker.php），三个 -d 一个都别丢。
+  command: "${RR_COMMAND:-php -d display_errors=0 -d log_errors=1 -d error_log=/home/log/rr-error.log /var/www/html/psr-worker.php}"
   # 进 worker 的环境变量默认是空 map，框架要读的键在这里显式列出
   env:
     XQ_ENV: "production"
@@ -27,12 +35,15 @@ server:
     # $_SERVER['REMOTE_ADDR']（实测 RR 自带的 http.trustedSubnets 不会把转发来的 IP 交给 worker，
     # 两条拼法都试过：getRemoteAddr() 始终是对端）。留空＝谁都不信，REMOTE_ADDR 保持对端地址。
     # 注意 172.0.0.0/24 不在 RFC1918 的 172.16.0.0/12 里，私网判定覆盖不到它，必须显式列。
-    XQ_TRUSTED_PROXIES: "172.0.0.0/24"
+    # 宿主形态下 nginx 与 rr 同机，直连对端是 127.0.0.1，这里必须传 `127.0.0.1/32`，
+    # 否则每个请求的 REMOTE_ADDR 都记成 127.0.0.1（日志、限流、登录审计一起失真）。
+    XQ_TRUSTED_PROXIES: "${XQ_TRUSTED_PROXIES:-172.0.0.0/24}"
 
 http:
   # 只监听容器网段，由宿主 nginx 反代，不发布宿主机端口
   # 0.0.0.0 不能写成 127.0.0.1：官方样例默认是 127.0.0.1，容器里那样绑外面进不来
-  address: 0.0.0.0:8080
+  # 宿主形态必须设 RR_ADDRESS=127.0.0.1:<本站端口>，一机多站点时这个端口就是站点之间的隔离边界
+  address: "${RR_ADDRESS:-0.0.0.0:8080}"
 
   pool:
     # 0 表示取逻辑 CPU 数，这里给固定值和 php-fpm 侧的默认 pm.max_children 对齐
@@ -57,8 +68,19 @@ http:
   uploads:
     # multipart 分片的落点。默认取容器 $TEMP（/tmp），跟站点无关、也不好按项目清理；
     # 框架的 UploadedFile::storeFile 是复制不是 rename，源文件不会被自动删，所以放进
-    # runtime/ 里随项目一起管
-    dir: /var/www/html/runtime/rr-uploads
+    # runtime/ 里随项目一起管。宿主形态设 RR_UPLOADS_DIR=<站点根>/runtime/rr-uploads，
+    # psr-worker.php 起进程时会自己补建这个目录（它按 __DIR__ 再算一遍，两处要一致）。
+    dir: "${RR_UPLOADS_DIR:-/var/www/html/runtime/rr-uploads}"
     # 默认拒绝 .php/.exe/.bat；这里补上框架可能落地脚本的后缀。
     # 注意这是 RR 侧的守卫，不替代框架自己的后缀白名单
     forbid: [".php", ".phtml", ".php5", ".phar", ".exe", ".bat", ".sh"]
+
+# rr 进程自己的 RPC 监听。标准构建把 rpc 插件编译在内（container/plugins.go），
+# 不写这一段时它按默认值绑 127.0.0.1:6001（rpc 插件 config.go 的 InitDefaults），
+# 上游样例配置里也明写「每个插件的 TCP 端口必须唯一」。
+# 容器形态各占自己的 netns，撞不到一起，所以留默认即可；
+# 同一台宿主跑第二个 rr 就是这里先冲突，宿主形态必须给每站一个唯一值：
+# Linux 用 unix://<站点根>/runtime/rr.sock（路径天然唯一，省掉一套端口登记），
+# Windows 用 tcp://127.0.0.1:<端口>（wnmmp 已有端口占用探测可复用）。
+rpc:
+  listen: "${RR_RPC_LISTEN:-tcp://127.0.0.1:6001}"
