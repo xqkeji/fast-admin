@@ -1,0 +1,1634 @@
+{
+    "meta": {
+        "generator": "fast-admin/bin/agentdoc.php",
+        "mode": "php-source",
+        "source": {
+            "repo": "fast-admin",
+            "ref": "1cdf96563495a7c54c3b45ce388247ca50c6b649",
+            "tag": "v1.1.12",
+            "version": ""
+        },
+        "scanned": "../xq-app-base/src,../xq-app-admin/src,app",
+        "generated": "2026-12-18T00:55:19+00:00",
+        "counts": {
+            "classes": 169,
+            "roles": 7
+        }
+    },
+    "classes": [
+        {
+            "fqn": "xqkeji\\app\\admin\\composer\\Install",
+            "kind": "class",
+            "extends": null,
+            "role": "composer",
+            "file": "composer/Install.php",
+            "doc": "",
+            "methods": [
+                "getRootPath",
+                "getRootConfigPath",
+                "postInstall"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\Doc",
+            "kind": "class",
+            "extends": "Controller",
+            "role": "controller",
+            "file": "controller/Doc.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\Editor",
+            "kind": "class",
+            "extends": "Controller",
+            "role": "controller",
+            "file": "controller/Editor.php",
+            "doc": "hugerte(tinymce) 富文本编辑器的文件上传控制器",
+            "methods": [
+                "upload",
+                "browse"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\Image",
+            "kind": "class",
+            "extends": "Controller",
+            "role": "controller",
+            "file": "controller/Image.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\admin\\Welcome",
+            "kind": "class",
+            "extends": "Display",
+            "role": "controller",
+            "file": "controller/admin/Welcome.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\attach\\Delete",
+            "kind": "class",
+            "extends": "BaseAction",
+            "role": "controller",
+            "file": "controller/attach/Delete.php",
+            "doc": "",
+            "methods": [
+                "run"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\attach\\b\\Delete",
+            "kind": "class",
+            "extends": "BaseAction",
+            "role": "controller",
+            "file": "controller/attach/b/Delete.php",
+            "doc": "",
+            "methods": [
+                "run"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\dept\\Add",
+            "kind": "class",
+            "extends": "BaseAdd",
+            "role": "controller",
+            "file": "controller/dept/Add.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\dept\\Admin",
+            "kind": "class",
+            "extends": "BaseAdmin",
+            "role": "controller",
+            "file": "controller/dept/Admin.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\dept\\Move",
+            "kind": "class",
+            "extends": "BaseMove",
+            "role": "controller",
+            "file": "controller/dept/Move.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\email\\BatchTest",
+            "kind": "class",
+            "extends": "Action",
+            "role": "controller",
+            "file": "controller/email/BatchTest.php",
+            "doc": "",
+            "methods": [
+                "__construct",
+                "run"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\user\\BDelete",
+            "kind": "class",
+            "extends": "Delete",
+            "role": "controller",
+            "file": "controller/user/BDelete.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\user\\Change",
+            "kind": "class",
+            "extends": "BaseChange",
+            "role": "controller",
+            "file": "controller/user/Change.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\user\\Delete",
+            "kind": "class",
+            "extends": "BaseDelete",
+            "role": "controller",
+            "file": "controller/user/Delete.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\controller\\user\\Index",
+            "kind": "class",
+            "extends": "Display",
+            "role": "controller",
+            "file": "controller/user/Index.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\event\\Dept",
+            "kind": "class",
+            "extends": null,
+            "role": "event",
+            "file": "event/Dept.php",
+            "doc": "部门模型事件：负责人写库前归一化成数组。",
+            "methods": [
+                "beforeWrite",
+                "beforeInsert"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\ChangePassword",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/ChangePassword.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\Config",
+            "kind": "class",
+            "extends": "TabForm",
+            "role": "form",
+            "file": "form/Config.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\Dept",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/Dept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\Email",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/Email.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\IpWhitelist",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/IpWhitelist.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\Leader",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/Leader.php",
+            "doc": "负责人单行的字段（弹窗内容，也是小表格的列定义来源）。",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\SearchLoger",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/SearchLoger.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\SearchUser",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/SearchUser.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\User",
+            "kind": "class",
+            "extends": "TabForm",
+            "role": "form",
+            "file": "form/User.php",
+            "doc": "",
+            "methods": [
+                "beforeBind"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\UserLogin",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/UserLogin.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\UserRole",
+            "kind": "class",
+            "extends": "TabForm",
+            "role": "form",
+            "file": "form/UserRole.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\AllowEntry",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/AllowEntry.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\ConfirmPassword",
+            "kind": "class",
+            "extends": "Password",
+            "role": "form",
+            "file": "form/element/ConfirmPassword.php",
+            "doc": "",
+            "methods": [
+                "beforeAdd"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\Emailcode",
+            "kind": "class",
+            "extends": "BaseEmailCode",
+            "role": "form",
+            "file": "form/element/Emailcode.php",
+            "doc": "",
+            "methods": [
+                "beforeAdd"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\Leader",
+            "kind": "class",
+            "extends": "Rows",
+            "role": "form",
+            "file": "form/element/Leader.php",
+            "doc": "部门负责人。弹窗字段取自 form\\Leader（与本类同名，故无需声明 $form），表头与数据键也都由它推导。",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\LeaderType",
+            "kind": "class",
+            "extends": "Select",
+            "role": "form",
+            "file": "form/element/LeaderType.php",
+            "doc": "负责人行的「类型」字段：值 => 文案，同时也是列表里该列的显示映射",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\LeaderUser",
+            "kind": "class",
+            "extends": "Select",
+            "role": "form",
+            "file": "form/element/LeaderUser.php",
+            "doc": "负责人行的「用户」字段：候选来源与文案都在这里，控件基类只负责取 getItems()。",
+            "methods": [
+                "__construct"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\LoginBanTime",
+            "kind": "class",
+            "extends": "Number",
+            "role": "form",
+            "file": "form/element/LoginBanTime.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\LoginErrorCount",
+            "kind": "class",
+            "extends": "Number",
+            "role": "form",
+            "file": "form/element/LoginErrorCount.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\LoginIpErrorCount",
+            "kind": "class",
+            "extends": "Number",
+            "role": "form",
+            "file": "form/element/LoginIpErrorCount.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\Password",
+            "kind": "class",
+            "extends": "BasePassword",
+            "role": "form",
+            "file": "form/element/Password.php",
+            "doc": "",
+            "methods": [
+                "beforeAdd"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\Phone",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Phone.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\Virtual",
+            "kind": "class",
+            "extends": "SwitchCheck",
+            "role": "form",
+            "file": "form/element/Virtual.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\template\\Leader",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/Leader.php",
+            "doc": "「部门负责人」的排版层：只负责标题栏与栅格，控件本身（表格、弹窗字段原型、",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\model\\Dept",
+            "kind": "class",
+            "extends": "Tree",
+            "role": "model",
+            "file": "model/Dept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\model\\Email",
+            "kind": "class",
+            "extends": "Model",
+            "role": "model",
+            "file": "model/Email.php",
+            "doc": "",
+            "methods": [
+                "afterWrite"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\model\\IpWhitelist",
+            "kind": "class",
+            "extends": "Model",
+            "role": "model",
+            "file": "model/IpWhitelist.php",
+            "doc": "",
+            "methods": [
+                "afterWrite",
+                "afterDelete",
+                "allows"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\Attach",
+            "kind": "class",
+            "extends": "Table",
+            "role": "table",
+            "file": "table/Attach.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\Dept",
+            "kind": "class",
+            "extends": "TreegridTable",
+            "role": "table",
+            "file": "table/Dept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\Editor",
+            "kind": "class",
+            "extends": "Table",
+            "role": "table",
+            "file": "table/Editor.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\Email",
+            "kind": "class",
+            "extends": "Table",
+            "role": "table",
+            "file": "table/Email.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\IpWhitelist",
+            "kind": "class",
+            "extends": "Table",
+            "role": "table",
+            "file": "table/IpWhitelist.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\Loger",
+            "kind": "class",
+            "extends": "Table",
+            "role": "table",
+            "file": "table/Loger.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\User",
+            "kind": "class",
+            "extends": "Table",
+            "role": "table",
+            "file": "table/User.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\UserRole",
+            "kind": "class",
+            "extends": "Table",
+            "role": "table",
+            "file": "table/UserRole.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\ActionName",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/ActionName.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\AllowEntry",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/AllowEntry.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\AuthId",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/AuthId.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\AuthType",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/AuthType.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\Caption",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Caption.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\ControllerName",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/ControllerName.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\EditDeleteDept",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/EditDeleteDept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\FileUrl",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/FileUrl.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\FootAttach",
+            "kind": "class",
+            "extends": "BaseListFoot",
+            "role": "table",
+            "file": "table/element/FootAttach.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\FootDept",
+            "kind": "class",
+            "extends": "ListFoot",
+            "role": "table",
+            "file": "table/element/FootDept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\FootEditor",
+            "kind": "class",
+            "extends": "BaseListFoot",
+            "role": "table",
+            "file": "table/element/FootEditor.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\FootEmail",
+            "kind": "class",
+            "extends": "BaseListFoot",
+            "role": "table",
+            "file": "table/element/FootEmail.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\FootLoger",
+            "kind": "class",
+            "extends": "BaseListFoot",
+            "role": "table",
+            "file": "table/element/FootLoger.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\ImageUrl",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/ImageUrl.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\LeaderDept",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/LeaderDept.php",
+            "doc": "",
+            "methods": [
+                "getValue"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\ModuleName",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/ModuleName.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\NameDept",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/NameDept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\PhoneDept",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/PhoneDept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\Size",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Size.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\ThumbUrl",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/ThumbUrl.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\Type",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Type.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\VirtualDept",
+            "kind": "class",
+            "extends": "SwitchCheck",
+            "role": "table",
+            "file": "table/element/VirtualDept.php",
+            "doc": "",
+            "methods": [
+                "export"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\traits\\FileDelete",
+            "kind": "trait",
+            "extends": null,
+            "role": "traits",
+            "file": "traits/FileDelete.php",
+            "doc": "删除附件记录时同步删除磁盘文件",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\traits\\FileUpload",
+            "kind": "trait",
+            "extends": null,
+            "role": "traits",
+            "file": "traits/FileUpload.php",
+            "doc": "bootstrap-fileinput ajax 上传的公共流程（校验->落盘->入库->回显），供图片/文档控制器复用",
+            "methods": [
+                "upload",
+                "delete"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Address",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Address.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Age",
+            "kind": "class",
+            "extends": "Number",
+            "role": "form",
+            "file": "form/element/Age.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Auth",
+            "kind": "class",
+            "extends": "BaseAuth",
+            "role": "form",
+            "file": "form/element/Auth.php",
+            "doc": "",
+            "methods": [
+                "getMissedValue"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Back",
+            "kind": "class",
+            "extends": "Button",
+            "role": "form",
+            "file": "form/element/Back.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Captcha",
+            "kind": "class",
+            "extends": "Vary",
+            "role": "form",
+            "file": "form/element/Captcha.php",
+            "doc": "按站点后台 captcha_type 挑选本次生效的验证码元素：0=无、1=图像、2=滑块、3=点击。",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\ClickCaptcha",
+            "kind": "class",
+            "extends": "BaseCaptcha",
+            "role": "form",
+            "file": "form/element/ClickCaptcha.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Col4Back",
+            "kind": "class",
+            "extends": "Div",
+            "role": "form",
+            "file": "form/element/Col4Back.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Col4Reset",
+            "kind": "class",
+            "extends": "Div",
+            "role": "form",
+            "file": "form/element/Col4Reset.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Col4Submit",
+            "kind": "class",
+            "extends": "Div",
+            "role": "form",
+            "file": "form/element/Col4Submit.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Col8Submit",
+            "kind": "class",
+            "extends": "Div",
+            "role": "form",
+            "file": "form/element/Col8Submit.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\ConfirmPassword",
+            "kind": "class",
+            "extends": "Password",
+            "role": "form",
+            "file": "form/element/ConfirmPassword.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Csrf",
+            "kind": "class",
+            "extends": "BaseCsrf",
+            "role": "form",
+            "file": "form/element/Csrf.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Date",
+            "kind": "class",
+            "extends": "BaseDate",
+            "role": "form",
+            "file": "form/element/Date.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Desc",
+            "kind": "class",
+            "extends": "TextArea",
+            "role": "form",
+            "file": "form/element/Desc.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\DocFile",
+            "kind": "class",
+            "extends": "FileInput",
+            "role": "form",
+            "file": "form/element/DocFile.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Editor",
+            "kind": "class",
+            "extends": "Hugerte",
+            "role": "form",
+            "file": "form/element/Editor.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Education",
+            "kind": "class",
+            "extends": "Select",
+            "role": "form",
+            "file": "form/element/Education.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Email",
+            "kind": "class",
+            "extends": "BaseEmail",
+            "role": "form",
+            "file": "form/element/Email.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\EmailCode",
+            "kind": "class",
+            "extends": "BaseEmailCode",
+            "role": "form",
+            "file": "form/element/EmailCode.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\EndDate",
+            "kind": "class",
+            "extends": "Date",
+            "role": "form",
+            "file": "form/element/EndDate.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Fullname",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Fullname.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Id",
+            "kind": "class",
+            "extends": "Hidden",
+            "role": "form",
+            "file": "form/element/Id.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\IdCard",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/IdCard.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\ImageCaptcha",
+            "kind": "class",
+            "extends": "BaseCaptcha",
+            "role": "form",
+            "file": "form/element/ImageCaptcha.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\ImageFile",
+            "kind": "class",
+            "extends": "FileInput",
+            "role": "form",
+            "file": "form/element/ImageFile.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Mobile",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Mobile.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Name",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Name.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Ordernum",
+            "kind": "class",
+            "extends": "Number",
+            "role": "form",
+            "file": "form/element/Ordernum.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Password",
+            "kind": "class",
+            "extends": "PasswordElement",
+            "role": "form",
+            "file": "form/element/Password.php",
+            "doc": "",
+            "methods": [
+                "beforeAdd"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Price",
+            "kind": "class",
+            "extends": "Number",
+            "role": "form",
+            "file": "form/element/Price.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Reset",
+            "kind": "class",
+            "extends": "BaseReset",
+            "role": "form",
+            "file": "form/element/Reset.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Roles",
+            "kind": "class",
+            "extends": "Check",
+            "role": "form",
+            "file": "form/element/Roles.php",
+            "doc": "",
+            "methods": [
+                "beforeAdd",
+                "getMissedValue"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SearchKey",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/SearchKey.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SearchSubmit",
+            "kind": "class",
+            "extends": "BaseSubmit",
+            "role": "form",
+            "file": "form/element/SearchSubmit.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SeoDesc",
+            "kind": "class",
+            "extends": "TextArea",
+            "role": "form",
+            "file": "form/element/SeoDesc.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SeoKeyword",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/SeoKeyword.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SeoTitle",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/SeoTitle.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Sex",
+            "kind": "class",
+            "extends": "Radio",
+            "role": "form",
+            "file": "form/element/Sex.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SlideCaptcha",
+            "kind": "class",
+            "extends": "BaseCaptcha",
+            "role": "form",
+            "file": "form/element/SlideCaptcha.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\StartDate",
+            "kind": "class",
+            "extends": "Date",
+            "role": "form",
+            "file": "form/element/StartDate.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Status",
+            "kind": "class",
+            "extends": "SwitchCheck",
+            "role": "form",
+            "file": "form/element/Status.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Submit",
+            "kind": "class",
+            "extends": "BaseSubmit",
+            "role": "form",
+            "file": "form/element/Submit.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SubmitBack",
+            "kind": "class",
+            "extends": "Div",
+            "role": "form",
+            "file": "form/element/SubmitBack.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SubmitReset",
+            "kind": "class",
+            "extends": "Div",
+            "role": "form",
+            "file": "form/element/SubmitReset.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\SwitchCheck",
+            "kind": "class",
+            "extends": "Check",
+            "role": "form",
+            "file": "form/element/SwitchCheck.php",
+            "doc": "",
+            "methods": [
+                "getMissedValue"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Title",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Title.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Url",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Url.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Username",
+            "kind": "class",
+            "extends": "Text",
+            "role": "form",
+            "file": "form/element/Username.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\AdminLogin",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/AdminLogin.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\AdminLoginBtn",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/AdminLoginBtn.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\Auth",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/Auth.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\Check",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/Check.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\Col2",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/Col2.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\Row",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/Row.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\Search",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/Search.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\SwitchCheck",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/SwitchCheck.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\AddButton",
+            "kind": "class",
+            "extends": "Button",
+            "role": "table",
+            "file": "table/element/AddButton.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Address",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Address.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Age",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Age.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\BDeleteButton",
+            "kind": "class",
+            "extends": "Button",
+            "role": "table",
+            "file": "table/element/BDeleteButton.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\CheckAll",
+            "kind": "class",
+            "extends": "Td",
+            "role": "table",
+            "file": "table/element/CheckAll.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\CreateDate",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/CreateDate.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\CreateTime",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/CreateTime.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Delete",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Delete.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\DeleteButton",
+            "kind": "class",
+            "extends": "Button",
+            "role": "table",
+            "file": "table/element/DeleteButton.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Desc",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Desc.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\EditButton",
+            "kind": "class",
+            "extends": "Button",
+            "role": "table",
+            "file": "table/element/EditButton.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\EditDelete",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/EditDelete.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Education",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Education.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Email",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Email.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\ExportButton",
+            "kind": "class",
+            "extends": "Button",
+            "role": "table",
+            "file": "table/element/ExportButton.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Foot",
+            "kind": "class",
+            "extends": "BaseListFoot",
+            "role": "table",
+            "file": "table/element/Foot.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\FootExport",
+            "kind": "class",
+            "extends": "BaseListFoot",
+            "role": "table",
+            "file": "table/element/FootExport.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\FootOnlyDelete",
+            "kind": "class",
+            "extends": "BaseListFoot",
+            "role": "table",
+            "file": "table/element/FootOnlyDelete.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Fullname",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Fullname.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Id",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Id.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\IdCard",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/IdCard.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\LoginTime",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/LoginTime.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Mobile",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Mobile.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Name",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Name.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Ordernum",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Ordernum.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\PageSize",
+            "kind": "class",
+            "extends": "TableDiv",
+            "role": "table",
+            "file": "table/element/PageSize.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Pager",
+            "kind": "class",
+            "extends": "TableDiv",
+            "role": "table",
+            "file": "table/element/Pager.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Price",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Price.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Sex",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Sex.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Status",
+            "kind": "class",
+            "extends": "SwitchCheck",
+            "role": "table",
+            "file": "table/element/Status.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\SwitchCheck",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/SwitchCheck.php",
+            "doc": "",
+            "methods": [
+                "export"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Title",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Title.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\UpdateDate",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/UpdateDate.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\UpdateTime",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/UpdateTime.php",
+            "doc": "",
+            "methods": [
+                "format"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\Username",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/Username.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\ViewButton",
+            "kind": "class",
+            "extends": "Button",
+            "role": "table",
+            "file": "table/element/ViewButton.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\table\\element\\ViewDelete",
+            "kind": "class",
+            "extends": "ListItem",
+            "role": "table",
+            "file": "table/element/ViewDelete.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\composer\\Install",
+            "kind": "class",
+            "extends": null,
+            "role": "composer",
+            "file": "composer/Install.php",
+            "doc": "",
+            "methods": [
+                "random",
+                "getRootPath",
+                "getRootConfigPath",
+                "postInstall",
+                "postCreate"
+            ]
+        }
+    ]
+}

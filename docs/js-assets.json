@@ -1,0 +1,268 @@
+{
+    "meta": {
+        "generator": "fast-admin/bin/agentdoc.php",
+        "source": {
+            "repo": "xq-res"
+        },
+        "generated": "2026-12-18T00:55:20+00:00",
+        "counts": {
+            "packages": 18,
+            "with_contract": 4
+        }
+    },
+    "packages": [
+        {
+            "package": "xqkeji/xq-res-admin-layout",
+            "dir": "xq-res-admin-layout",
+            "tag": "v1.1.8",
+            "ref": "5033618",
+            "site_path": [
+                "www/asset/xq-admin-layout"
+            ],
+            "globals": [
+                "xqAddTab"
+            ],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面布局页面的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-admin-page",
+            "dir": "xq-res-admin-page",
+            "tag": "v1.2.1",
+            "ref": "b019e76",
+            "site_path": [
+                "www/asset/xq-admin-page"
+            ],
+            "globals": [
+                "xqConfirm",
+                "xqMask",
+                "xqUnMask"
+            ],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的普通页面的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-bootstrap",
+            "dir": "xq-res-bootstrap",
+            "tag": "v1.0.6",
+            "ref": "19e4009",
+            "site_path": [
+                "www/asset/bootstrap"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的bootstrap的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-bootstrap-fileinput",
+            "dir": "xq-res-bootstrap-fileinput",
+            "tag": "v1.0.6",
+            "ref": "c0e0238",
+            "site_path": [
+                "www/asset/bootstrap-fileinput"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的bootstrap-fileinput的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-bootstrap-icons",
+            "dir": "xq-res-bootstrap-icons",
+            "tag": "v1.0.5",
+            "ref": "a6324a8",
+            "site_path": [
+                "www/asset/bootstrap-icons"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的bootstrap-icons的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-bootstrap-select",
+            "dir": "xq-res-bootstrap-select",
+            "tag": "v1.0.7",
+            "ref": "71b3757",
+            "site_path": [
+                "www/asset/bootstrap-select"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的bootstrap-select的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-click-captcha",
+            "dir": "xq-res-click-captcha",
+            "tag": "v1.0.9",
+            "ref": "a833ed9",
+            "site_path": [
+                "www/asset/xq-click-captcha"
+            ],
+            "globals": [
+                "xqClickCaptcha"
+            ],
+            "contract_sections": [
+                "接口契约",
+                "宿主表单复位契约",
+                "DOM 与样式契约"
+            ],
+            "description": "文字点选验证码的PHP的Composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-hugerte",
+            "dir": "xq-res-hugerte",
+            "tag": "v1.0.4",
+            "ref": "f1fdb1b",
+            "site_path": [
+                "www/asset/hugerte"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的在线编辑器hugerte的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-image-captcha",
+            "dir": "xq-res-image-captcha",
+            "tag": "v1.0.3",
+            "ref": "fbab77a",
+            "site_path": [
+                "www/asset/xq-image-captcha"
+            ],
+            "globals": [
+                "xqImageCaptcha"
+            ],
+            "contract_sections": [
+                "接口契约",
+                "宿主表单复位契约",
+                "DOM 与样式契约"
+            ],
+            "description": "图像字符验证码的PHP的Composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-jquery",
+            "dir": "xq-res-jquery",
+            "tag": "v1.0.5",
+            "ref": "93ebf47",
+            "site_path": [
+                "www/asset/jquery"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的jquery的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-overlayscrollbars",
+            "dir": "xq-res-overlayscrollbars",
+            "tag": "v1.0.5",
+            "ref": "75119d5",
+            "site_path": [
+                "www/asset/overlayscrollbars"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的overlayscrollbars的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-rows",
+            "dir": "xq-res-rows",
+            "tag": "v1.0.2",
+            "ref": "8976b74",
+            "site_path": [
+                "www/asset/xq-rows"
+            ],
+            "globals": [
+                "xqConfirm",
+                "xqRows"
+            ],
+            "contract_sections": [
+                "标记契约"
+            ],
+            "description": "多行选择控件xq-rows的前端js资源包：一条隐藏域装下整张表，页面上是只读小表格加弹窗编辑，UI基于Bootstra…"
+        },
+        {
+            "package": "xqkeji/xq-res-slide-captcha",
+            "dir": "xq-res-slide-captcha",
+            "tag": "v1.0.8",
+            "ref": "14bb630",
+            "site_path": [
+                "www/asset/xq-slide-captcha"
+            ],
+            "globals": [
+                "xqSlideCaptcha"
+            ],
+            "contract_sections": [
+                "接口契约",
+                "宿主表单复位契约",
+                "DOM 与样式契约"
+            ],
+            "description": "滑动拼图验证码的PHP的Composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-tab-form",
+            "dir": "xq-res-tab-form",
+            "tag": "v1.0.6",
+            "ref": "1647378",
+            "site_path": [
+                "www/asset/xq-tab-form"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的tab表单页面的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-tinymce",
+            "dir": "xq-res-tinymce",
+            "tag": "v1.0.7",
+            "ref": "0115d92",
+            "site_path": [
+                "www/asset/tinymce"
+            ],
+            "globals": [],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的使用的在线编辑器tinymce的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-treegrid",
+            "dir": "xq-res-treegrid",
+            "tag": "v1.0.10",
+            "ref": "87c5499",
+            "site_path": [
+                "www/asset/xq-treegrid"
+            ],
+            "globals": [
+                "xqConfirm",
+                "xqTreegrid"
+            ],
+            "contract_sections": [],
+            "description": "新齐通用后台管理页面系统的可拖动的树状表格页面的js、css等前端程序的composer包。"
+        },
+        {
+            "package": "xqkeji/xq-res-xq-confirm",
+            "dir": "xq-res-xq-confirm",
+            "tag": "v1.0.4",
+            "ref": "e404788",
+            "site_path": [
+                "www/asset/xq-confirm"
+            ],
+            "globals": [
+                "xqConfirm"
+            ],
+            "contract_sections": [],
+            "description": "基于Bootstrap5的Modal组件实现确认提示框，支持确认按钮、取消按钮的回调，同时也可以自动确认和自动取消，不依…"
+        },
+        {
+            "package": "xqkeji/xq-res-xq-mask",
+            "dir": "xq-res-xq-mask",
+            "tag": "v1.0.4",
+            "ref": "a5037ac",
+            "site_path": [
+                "www/asset/xq-mask"
+            ],
+            "globals": [
+                "xqMask",
+                "xqUnMask"
+            ],
+            "contract_sections": [],
+            "description": "基于Bootstrap的modal组件的遮罩层的PHP的Composer包。"
+        }
+    ]
+}

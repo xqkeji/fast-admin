@@ -1,0 +1,3834 @@
+{
+    "meta": {
+        "generator": "fast-admin/bin/agentdoc.php -> xqkeji/tools/agentdoc.php",
+        "mode": "zep-source",
+        "source_repo": "xqkeji",
+        "ext_version": "1.3.25",
+        "source_ref": "72e8bbf42e813d33046b2a8de6a983f448162475",
+        "source_tag": "1.3.25",
+        "generated": "2026-12-18T00:55:19+00:00",
+        "counts": {
+            "classes": 48,
+            "methods": 257
+        },
+        "source": {
+            "repo": "xqkeji",
+            "ref": "72e8bbf42e813d33046b2a8de6a983f448162475",
+            "tag": "1.3.25",
+            "version": "1.3.25"
+        }
+    },
+    "classes": [
+        {
+            "fqn": "xqkeji\\App",
+            "kind": "class",
+            "abstract": false,
+            "final": true,
+            "extends": null,
+            "implements": [],
+            "file": "/xqkeji/App.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "refreshRequestState",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function refreshRequestState() -> void",
+                    "returns": "void",
+                    "doc": "appId / xqApi 属于\"每次请求都要重算\"的状态。"
+                },
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function run(var app_root_dir = null)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "handle",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function handle(var app_root_dir = null, var serverRequest = null)",
+                    "returns": null,
+                    "doc": "常驻进程(RoadRunner)的单一出口："
+                },
+                {
+                    "name": "handleRequest",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function handleRequest(var app_root_dir = null)",
+                    "returns": null,
+                    "doc": "一次请求的完整管线："
+                },
+                {
+                    "name": "initPaths",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function initPaths(var app_root_dir=null) -> void",
+                    "returns": "void",
+                    "doc": "推导并初始化全部基础路径，与 HTTP 无关"
+                },
+                {
+                    "name": "initServices",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function initServices() -> void",
+                    "returns": "void",
+                    "doc": "初始化核心服务对象："
+                },
+                {
+                    "name": "init",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function init(var app_root_dir = null) -> <App>",
+                    "returns": "<App>",
+                    "doc": "引导初始化："
+                },
+                {
+                    "name": "bootstrap",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function bootstrap(var appRootDir = null) -> <App>",
+                    "returns": "<App>",
+                    "doc": "非 HTTP 入口（控制台 / CLI）引导方法"
+                },
+                {
+                    "name": "getApp",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getApp() -> <App>",
+                    "returns": "<App>",
+                    "doc": ""
+                },
+                {
+                    "name": "reset",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function reset() -> void",
+                    "returns": "void",
+                    "doc": "释放整套请求级状态："
+                },
+                {
+                    "name": "getController",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getController() -> <Controller>",
+                    "returns": "<Controller>",
+                    "doc": ""
+                },
+                {
+                    "name": "requireApp",
+                    "visibility": "private",
+                    "static": true,
+                    "signature": "private static function requireApp()",
+                    "returns": null,
+                    "doc": "取请求级单例，未初始化时抛明确异常"
+                },
+                {
+                    "name": "l",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function l(string message=\"\",string auth_id=\"\",string type=\"\")",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "t",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function t(string key , string moduleName=\"\") -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "p",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function p(string key,var default_val = null) -> var|null",
+                    "returns": "var|null",
+                    "doc": ""
+                },
+                {
+                    "name": "c",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function c(string key,string itemKey=\"\",var default_val = null) -> var|null",
+                    "returns": "var|null",
+                    "doc": ""
+                },
+                {
+                    "name": "r",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function r(string key,var default_val = null,string! cast = null) -> var|null",
+                    "returns": "var|null",
+                    "doc": ""
+                },
+                {
+                    "name": "url",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function url(string uri = null, var args = null, bool local = null, string baseUri = null) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getFullNs",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getFullNs(string! className) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "__callStatic",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function __callStatic(string method, array arguments)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setModuleName",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function setModuleName(string moduleName)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getModuleName",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getModuleName()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setControllerName",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function setControllerName(string controllerName)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getControllerName",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getControllerName()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setActionName",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function setActionName(string actionName)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getActionName",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getActionName()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setActionParams",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function setActionParams(var params)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getActionParams",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getActionParams()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getCurrentUrl",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getCurrentUrl()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setLang",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setLang(value)",
+                    "returns": null,
+                    "doc": "由属性 lang 的 {set} 访问器生成"
+                },
+                {
+                    "name": "setClientLang",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setClientLang(value)",
+                    "returns": null,
+                    "doc": "由属性 clientLang 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_app",
+                    "visibility": "private",
+                    "static": true,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "container",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "config",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "event",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "lang",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "set",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "clientLang",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "set",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "router",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "serverRequest",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "reg",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "appId",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "xqApi",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "rootPath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "wwwPath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "appPath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "configPath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "vendorPath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "resourcePath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "runtimePath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "assetsPath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "assetsPathName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "uploadPath",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "uploadPathName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "initialized",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "false",
+                    "doc": ""
+                },
+                {
+                    "name": "console",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "false",
+                    "doc": ""
+                },
+                {
+                    "name": "_moduleName",
+                    "visibility": "private",
+                    "static": true,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "_controllerName",
+                    "visibility": "private",
+                    "static": true,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "_actionName",
+                    "visibility": "private",
+                    "static": true,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "_actionParams",
+                    "visibility": "private",
+                    "static": true,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 6
+        },
+        {
+            "fqn": "xqkeji\\Event",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": null,
+            "implements": [],
+            "file": "/xqkeji/Event.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(var events)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getDefault",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getDefault() -> <Event>",
+                    "returns": "<Event>",
+                    "doc": ""
+                },
+                {
+                    "name": "reset",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function reset() -> void",
+                    "returns": "void",
+                    "doc": "释放默认事件管理器，供 App:"
+                },
+                {
+                    "name": "on",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function on(string className,string eventName,var handler)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "off",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function off(string className, string eventName)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "offAll",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function offAll()",
+                    "returns": null,
+                    "doc": "删除所有注册的事件"
+                },
+                {
+                    "name": "getEvents",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getEvents()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "has",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function has(var source, string eventName)->boolean",
+                    "returns": "boolean",
+                    "doc": "检查一个事件是否已经存在."
+                },
+                {
+                    "name": "trigger",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function trigger(var source,string eventName,var data = null)->var|null",
+                    "returns": "var|null",
+                    "doc": "触发一个事件."
+                },
+                {
+                    "name": "isAllow",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function isAllow(var source, string eventName)->boolean",
+                    "returns": "boolean",
+                    "doc": "是否允许事件发生"
+                },
+                {
+                    "name": "allow",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function allow(var source, string eventName)->void",
+                    "returns": "void",
+                    "doc": "允许事件发生"
+                },
+                {
+                    "name": "deny",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function deny(var source, string eventName)->void",
+                    "returns": "void",
+                    "doc": "禁止事件发生"
+                },
+                {
+                    "name": "getDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getDeny()",
+                    "returns": null,
+                    "doc": "由属性 _deny 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setDeny(value)",
+                    "returns": null,
+                    "doc": "由属性 _deny 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_default",
+                    "visibility": "protected",
+                    "static": true,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "_events",
+                    "visibility": "private",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "_deny",
+                    "visibility": "private",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 3
+        },
+        {
+            "fqn": "xqkeji\\form\\Form",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractForm",
+            "implements": [],
+            "file": "/xqkeji/form/Form.zep",
+            "doc": "This component allows to build forms using an object-oriented interface",
+            "methods": [
+                {
+                    "name": "renderForm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderForm() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 8
+        },
+        {
+            "fqn": "xqkeji\\form\\TabForm",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractForm",
+            "implements": [],
+            "file": "/xqkeji/form/TabForm.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderForm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderForm() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "autoShowValid",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "true",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 3
+        },
+        {
+            "fqn": "xqkeji\\form\\Table",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractForm",
+            "implements": [],
+            "file": "/xqkeji/form/Table.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "renderElements",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElements()->string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "localRender",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function localRender(var trConfig=[]) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "localRowValue",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function localRowValue() -> array",
+                    "returns": "array",
+                    "doc": ""
+                },
+                {
+                    "name": "hasField",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function hasField(var name) -> bool",
+                    "returns": "bool",
+                    "doc": "该字段名是否是表格声明过的列："
+                },
+                {
+                    "name": "renderData",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderData() -> array",
+                    "returns": "array",
+                    "doc": ""
+                },
+                {
+                    "name": "renderForm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderForm() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getEntities",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getEntities()",
+                    "returns": null,
+                    "doc": "由属性 _entities 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setEntities",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setEntities(value)",
+                    "returns": null,
+                    "doc": "由属性 _entities 的 {set} 访问器生成"
+                },
+                {
+                    "name": "getWrap",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getWrap()",
+                    "returns": null,
+                    "doc": "由属性 wrap 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setWrap",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setWrap(value)",
+                    "returns": null,
+                    "doc": "由属性 wrap 的 {set} 访问器生成"
+                },
+                {
+                    "name": "getTable",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getTable()",
+                    "returns": null,
+                    "doc": "由属性 table 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setTable",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setTable(value)",
+                    "returns": null,
+                    "doc": "由属性 table 的 {set} 访问器生成"
+                },
+                {
+                    "name": "getRow",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getRow()",
+                    "returns": null,
+                    "doc": "由属性 row 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setRow",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setRow(value)",
+                    "returns": null,
+                    "doc": "由属性 row 的 {set} 访问器生成"
+                },
+                {
+                    "name": "getIsDrag",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getIsDrag()",
+                    "returns": null,
+                    "doc": "由属性 isDrag 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getXqUrl",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getXqUrl()",
+                    "returns": null,
+                    "doc": "由属性 xqUrl 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getPager",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getPager()",
+                    "returns": null,
+                    "doc": "由属性 _pager 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setPager",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setPager(value)",
+                    "returns": null,
+                    "doc": "由属性 _pager 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_entities",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "wrap",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "table",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "row",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "isDrag",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "false",
+                    "doc": ""
+                },
+                {
+                    "name": "xqUrl",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "\"b_order\"",
+                    "doc": ""
+                },
+                {
+                    "name": "_pager",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "null",
+                    "doc": ""
+                },
+                {
+                    "name": "_type",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"table\"",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 7
+        },
+        {
+            "fqn": "xqkeji\\form\\TreegridTable",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Table",
+            "implements": [],
+            "file": "/xqkeji/form/TreegridTable.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "renderForm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderForm() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getTreegrid",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getTreegrid()",
+                    "returns": null,
+                    "doc": "由属性 treegrid 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setTreegrid",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setTreegrid(value)",
+                    "returns": null,
+                    "doc": "由属性 treegrid 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "treegrid",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Auth",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Auth.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "type",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"admin\"",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Button",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Button.zep",
+            "doc": "Component INPUT[type=submit] for forms",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_is_input",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "0",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 7
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Check",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Check.zep",
+            "doc": "Phalcon\\Forms\\Element\\Check",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning HTML"
+                },
+                {
+                    "name": "getItems",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getItems()",
+                    "returns": null,
+                    "doc": "由属性 items 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setItems",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setItems(value)",
+                    "returns": null,
+                    "doc": "由属性 items 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "useChecked",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "true",
+                    "doc": ""
+                },
+                {
+                    "name": "items",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "null",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\ClickCaptcha",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/ClickCaptcha.zep",
+            "doc": "点选文字验证码表单元素。",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys = [])",
+                    "returns": null,
+                    "doc": "propertys 里的 captcha 键是覆盖 App:"
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "makeData",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function makeData(array bgImages = []) -> array",
+                    "returns": "array",
+                    "doc": "生成验证码，返回前端所需的全部数据（含 base64 图片）"
+                },
+                {
+                    "name": "verify",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function verify(var token = null, array clickPoints = [], var challengeId = null)",
+                    "returns": null,
+                    "doc": "检验用户操作结果。"
+                },
+                {
+                    "name": "isChecked",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function isChecked() -> bool",
+                    "returns": "bool",
+                    "doc": ""
+                },
+                {
+                    "name": "getCheckStatus",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getCheckStatus() -> string",
+                    "returns": "string",
+                    "doc": "none | pending | used | error"
+                },
+                {
+                    "name": "refresh",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function refresh() -> void",
+                    "returns": "void",
+                    "doc": "作废整份验证码（答案、状态、类型、指纹、时间戳与令牌）"
+                },
+                {
+                    "name": "getConfig",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getConfig(string key, var defaultVal = null)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setConfig",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setConfig(string key, var value)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setConfigs",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setConfigs(array config)",
+                    "returns": null,
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "name",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"click-captcha\"",
+                    "doc": ""
+                },
+                {
+                    "name": "template",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"@row\"",
+                    "doc": ""
+                },
+                {
+                    "name": "_is_input",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "1",
+                    "doc": ""
+                },
+                {
+                    "name": "captchaType",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"click\"",
+                    "doc": ""
+                },
+                {
+                    "name": "core",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Csrf",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Csrf.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_security",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Date",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Date.zep",
+            "doc": "Component INPUT[type=date] for forms",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning html"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Div",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Html",
+            "implements": [],
+            "file": "/xqkeji/form/element/Div.zep",
+            "doc": "",
+            "methods": [],
+            "properties": [
+                {
+                    "name": "tag",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"div\"",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 6
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Email",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Email.zep",
+            "doc": "Phalcon\\Forms\\Element\\Email",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning HTML"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Emailcode",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Emailcode.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement()->string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\FileInput",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Fileinput.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement()-> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "uploadUrl",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"/admin/image/upload\"",
+                    "doc": ""
+                },
+                {
+                    "name": "deleteUrl",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"/admin/image/delete\"",
+                    "doc": ""
+                },
+                {
+                    "name": "allowedFileExtensions",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[\"jpg\",\"png\",\"gif\"]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Hidden",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Hidden.zep",
+            "doc": "Phalcon\\Forms\\Element\\Hidden",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning HTML"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Hugerte",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Hugerte.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement()-> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\ImageCaptcha",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/ImageCaptcha.zep",
+            "doc": "图形字符验证码表单元素，与 form\\element\\{Slide,Click}Captcha 同构，命名也按同一约定对齐。",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys = [])",
+                    "returns": null,
+                    "doc": "propertys 里的 captcha 键是覆盖 App:"
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "makeData",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function makeData(array bgImages = []) -> array",
+                    "returns": "array",
+                    "doc": "生成验证码，返回前端所需的全部数据（含 base64 图片、本轮编号、位数与提示文案）"
+                },
+                {
+                    "name": "makeRaw",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function makeRaw(array bgImages = []) -> string",
+                    "returns": "string",
+                    "doc": "只生成图片二进制，便于宿主自行决定输出方式（框架的出图动作走 makeData 的 JSON）"
+                },
+                {
+                    "name": "verify",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function verify(var code = null, var token = null, var challengeId = null)",
+                    "returns": null,
+                    "doc": "检验用户输入。"
+                },
+                {
+                    "name": "isChecked",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function isChecked() -> bool",
+                    "returns": "bool",
+                    "doc": ""
+                },
+                {
+                    "name": "getCheckStatus",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getCheckStatus() -> string",
+                    "returns": "string",
+                    "doc": "none | pending | used | error"
+                },
+                {
+                    "name": "refresh",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function refresh() -> void",
+                    "returns": "void",
+                    "doc": "作废整份验证码（答案、状态、类型、指纹、时间戳与令牌）"
+                },
+                {
+                    "name": "getConfig",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getConfig(string key, var defaultVal = null)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setConfig",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setConfig(string key, var value)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setConfigs",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setConfigs(array config)",
+                    "returns": null,
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "name",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"image-captcha\"",
+                    "doc": ""
+                },
+                {
+                    "name": "template",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"@row\"",
+                    "doc": ""
+                },
+                {
+                    "name": "_is_input",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "1",
+                    "doc": ""
+                },
+                {
+                    "name": "captchaType",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"image\"",
+                    "doc": ""
+                },
+                {
+                    "name": "core",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\ListFoot",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "TableElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/ListFoot.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "renderFootElements",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderFootElements(array configs) -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "name",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"list_foot\"",
+                    "doc": ""
+                },
+                {
+                    "name": "buttons",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[\"@AddButton\",\"@BDeleteButton\"]",
+                    "doc": ""
+                },
+                {
+                    "name": "checkAll",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[\"@CheckAll\"]",
+                    "doc": ""
+                },
+                {
+                    "name": "pager",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[\"@Pager\",\"@PageSize\"]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 8
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\ListItem",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "TableHtml",
+            "implements": [],
+            "file": "/xqkeji/form/element/ListItem.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "getValue",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getValue() -> var|null",
+                    "returns": "var|null",
+                    "doc": ""
+                },
+                {
+                    "name": "getField",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getField() -> string",
+                    "returns": "string",
+                    "doc": "列对应的数据字段名。"
+                },
+                {
+                    "name": "renderHead",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderHead() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "renderItem",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderItem() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement()->string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getHasRender",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getHasRender()",
+                    "returns": null,
+                    "doc": "由属性 hasRender 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setHasRender",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setHasRender(value)",
+                    "returns": null,
+                    "doc": "由属性 hasRender 的 {set} 访问器生成"
+                },
+                {
+                    "name": "getJoinSeparator",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getJoinSeparator()",
+                    "returns": null,
+                    "doc": "由属性 joinSeparator 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setJoinSeparator",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setJoinSeparator(value)",
+                    "returns": null,
+                    "doc": "由属性 joinSeparator 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "tag",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"td\"",
+                    "doc": ""
+                },
+                {
+                    "name": "td",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "th",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "hasRender",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "0",
+                    "doc": ""
+                },
+                {
+                    "name": "joinSeparator",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "\"\"",
+                    "doc": "name 写成 \"field1|field2\" 时，各字段值拼接用的分隔符，默认空串即直接相连。"
+                }
+            ],
+            "constants": [],
+            "used": 40
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Number",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Number.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning HTML"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 6
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Password",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Password.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning HTML"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 4
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Radio",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Radio.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning HTML"
+                },
+                {
+                    "name": "getItems",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getItems()",
+                    "returns": null,
+                    "doc": "由属性 items 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setItems",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setItems(value)",
+                    "returns": null,
+                    "doc": "由属性 items 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "items",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "null",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Reset",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Reset.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_is_input",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "0",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Rows",
+            "kind": "class",
+            "abstract": true,
+            "final": false,
+            "extends": "Hidden",
+            "implements": [],
+            "file": "/xqkeji/form/element/Rows.zep",
+            "doc": "多行选择控件基类：",
+            "methods": [
+                {
+                    "name": "parse",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function parse(var value) -> array",
+                    "returns": "array",
+                    "doc": "把任意形态的行值收敛成 [{字段:"
+                },
+                {
+                    "name": "parseRows",
+                    "visibility": "private",
+                    "static": true,
+                    "signature": "private static function parseRows(var value, var form) -> array",
+                    "returns": "array",
+                    "doc": "form 传入已建好的行表单实例（渲染路径都有，故不会额外实例化任何东西）；"
+                },
+                {
+                    "name": "labels",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function labels() -> array",
+                    "returns": "array",
+                    "doc": "交互文案取自语言文件，元素标题用 getText()（即 lang 里 {模块} {字段} name 那条）。"
+                },
+                {
+                    "name": "buildForm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function buildForm()",
+                    "returns": null,
+                    "doc": "public 而不是 protected："
+                },
+                {
+                    "name": "rowTable",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function rowTable()",
+                    "returns": null,
+                    "doc": "表格类实例："
+                },
+                {
+                    "name": "moduleClass",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function moduleClass(var declared, string dir) -> string",
+                    "returns": "string",
+                    "doc": "当前模块下的类名解析，form 与 table 共用："
+                },
+                {
+                    "name": "rowForm",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function rowForm()",
+                    "returns": null,
+                    "doc": "候选回填："
+                },
+                {
+                    "name": "escape",
+                    "visibility": "private",
+                    "static": true,
+                    "signature": "private static function escape(var text) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "hidden",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function hidden() -> string",
+                    "returns": "string",
+                    "doc": "唯一的数据载体。"
+                },
+                {
+                    "name": "miniTable",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function miniTable(var table) -> string",
+                    "returns": "string",
+                    "doc": "小表格："
+                },
+                {
+                    "name": "prototype",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function prototype() -> string",
+                    "returns": "string",
+                    "doc": "弹窗字段原型："
+                }
+            ],
+            "properties": [
+                {
+                    "name": "table",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "null",
+                    "doc": "列表表格类名："
+                },
+                {
+                    "name": "form",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "null",
+                    "doc": "弹窗字段类的唯一来源："
+                },
+                {
+                    "name": "cachedForm",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "null",
+                    "doc": "rowForm() 的记忆化槽，名字避开 rowForm() 方法"
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Select",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Select.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "addOption",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function addOption(var option) -> <ElementInterface>",
+                    "returns": "<ElementInterface>",
+                    "doc": "Adds an option to the current options"
+                },
+                {
+                    "name": "getOptions",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getOptions()",
+                    "returns": null,
+                    "doc": "Returns the choices' options"
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget returning HTML"
+                },
+                {
+                    "name": "setOptions",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setOptions(var options) -> <ElementInterface>",
+                    "returns": "<ElementInterface>",
+                    "doc": "Set the choice's options"
+                },
+                {
+                    "name": "getItems",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getItems()",
+                    "returns": null,
+                    "doc": "由属性 items 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setItems",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setItems(value)",
+                    "returns": null,
+                    "doc": "由属性 items 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "items",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 3
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\SlideCaptcha",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/SlideCaptcha.zep",
+            "doc": "滑动拼图验证码表单元素。",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys = [])",
+                    "returns": null,
+                    "doc": "propertys 里的 captcha 键是覆盖 App:"
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "makeData",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function makeData(array bgImages = []) -> array",
+                    "returns": "array",
+                    "doc": "生成验证码，返回前端所需的全部数据（含 base64 图片）"
+                },
+                {
+                    "name": "makeRaw",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function makeRaw(array bgImages = []) -> string",
+                    "returns": "string",
+                    "doc": "只生成图片二进制，便于宿主自行决定输出方式"
+                },
+                {
+                    "name": "verify",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function verify(var offset = null, var token = null, array slideTrack = [], var challengeId = null)",
+                    "returns": null,
+                    "doc": "检验用户操作结果。"
+                },
+                {
+                    "name": "isChecked",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function isChecked() -> bool",
+                    "returns": "bool",
+                    "doc": ""
+                },
+                {
+                    "name": "getCheckStatus",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getCheckStatus() -> string",
+                    "returns": "string",
+                    "doc": "none | pending | used | error"
+                },
+                {
+                    "name": "refresh",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function refresh() -> void",
+                    "returns": "void",
+                    "doc": "作废整份验证码（答案、状态、类型、指纹、时间戳与令牌）"
+                },
+                {
+                    "name": "getConfig",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getConfig(string key, var defaultVal = null)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setConfig",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setConfig(string key, var value)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "setConfigs",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setConfigs(array config)",
+                    "returns": null,
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "name",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"slide-captcha\"",
+                    "doc": ""
+                },
+                {
+                    "name": "template",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"@row\"",
+                    "doc": ""
+                },
+                {
+                    "name": "_is_input",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "1",
+                    "doc": ""
+                },
+                {
+                    "name": "captchaType",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"slide\"",
+                    "doc": ""
+                },
+                {
+                    "name": "core",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Submit",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Submit.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_is_input",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "0",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\TableDiv",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "TableHtml",
+            "implements": [],
+            "file": "/xqkeji/form/element/TableDiv.zep",
+            "doc": "",
+            "methods": [],
+            "properties": [
+                {
+                    "name": "tag",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"div\"",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Td",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "TableHtml",
+            "implements": [],
+            "file": "/xqkeji/form/element/Td.zep",
+            "doc": "",
+            "methods": [],
+            "properties": [
+                {
+                    "name": "tag",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"td\"",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Text",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Text.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 13
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\TextArea",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/TextArea.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": "Renders the element widget"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\Vary",
+            "kind": "class",
+            "abstract": true,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Vary.zep",
+            "doc": "动态元素：",
+            "methods": [
+                {
+                    "name": "pick",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "abstract protected function pick() -> array;",
+                    "returns": "array",
+                    "doc": "子类实现："
+                },
+                {
+                    "name": "beforeAdd",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function beforeAdd(var data)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "applyProfile",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function applyProfile(array profile) -> void",
+                    "returns": "void",
+                    "doc": "把 profile 里属于本字段的属性应用到 Vary 自己："
+                },
+                {
+                    "name": "buildInner",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function buildInner(array profile) -> void",
+                    "returns": "void",
+                    "doc": ""
+                },
+                {
+                    "name": "setForm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function setForm(var form)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getMissedValue",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getMissedValue()",
+                    "returns": null,
+                    "doc": "未提交时的默认值："
+                },
+                {
+                    "name": "getType",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getType()",
+                    "returns": null,
+                    "doc": "由属性 type 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getInner",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getInner()",
+                    "returns": null,
+                    "doc": "由属性 inner 的 {get} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "type",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "inner",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\helper\\Mailer",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": null,
+            "implements": [],
+            "file": "/xqkeji/helper/Mailer.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "send",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function send(var host,var port,var nickName,var username,var password,var email,var title,var message)",
+                    "returns": null,
+                    "doc": "发送邮件"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\mvc\\Action",
+            "kind": "class",
+            "abstract": true,
+            "final": false,
+            "extends": "Service",
+            "implements": [],
+            "file": "/xqkeji/mvc/Action.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(<Controller> controller,array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "abstract public function run();",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getController",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getController()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getModuleName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getModuleName()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getControllerName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getControllerName()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getActionName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getActionName()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getActionParams",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getActionParams()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getForm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getForm(string formName=\"\")",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getModel",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getModel(string modelName=\"\")",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "redirect",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function redirect(string url, int delay = 0)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "redirectConfirm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function redirectConfirm(string message,string url)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "confirm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function confirm(string message,int delay=3)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "confirmMessages",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function confirmMessages(int delay=3)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getMessages",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getMessages() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "returnJSON",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function returnJSON(array content)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getXqApi",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getXqApi()",
+                    "returns": null,
+                    "doc": "由属性 xqApi 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getPickView",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getPickView()",
+                    "returns": null,
+                    "doc": "由属性 pickView 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getFormName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getFormName()",
+                    "returns": null,
+                    "doc": "由属性 formName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getModelName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getModelName()",
+                    "returns": null,
+                    "doc": "由属性 modelName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getClassName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getClassName()",
+                    "returns": null,
+                    "doc": "由属性 className 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getEvent",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getEvent()",
+                    "returns": null,
+                    "doc": "由属性 event 的 {get} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_controller",
+                    "visibility": "private",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "xqApi",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "pageTitle",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "pageDefaultTitle",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "pageDesc",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "pageKeywords",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "pickView",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "formName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "formModule",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "modelModule",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "modelName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "authFields",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[]",
+                    "doc": "权限用户id,键值对,'member'=>'member_id','admin'=>'admin_id'"
+                },
+                {
+                    "name": "redirectUrl",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "successMessage",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "failedMessage",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "commonMessage",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "className",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "message",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "event",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\mvc\\Controller",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Service",
+            "implements": [],
+            "file": "/xqkeji/mvc/Controller.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getController",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getController() -> <Controller>",
+                    "returns": "<Controller>",
+                    "doc": ""
+                },
+                {
+                    "name": "resetController",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function resetController() -> void",
+                    "returns": "void",
+                    "doc": "常驻进程每轮收尾用（App:"
+                },
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "final public function run(bool local=true,var actionProperties=[])",
+                    "returns": null,
+                    "doc": "执行控制器动作"
+                },
+                {
+                    "name": "runAction",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function runAction(var filename,var className,var propertys=[])",
+                    "returns": null,
+                    "doc": "执行动作类"
+                },
+                {
+                    "name": "runDefaultAction",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function runDefaultAction(var actionProperties=[])",
+                    "returns": null,
+                    "doc": "执行默认动作"
+                },
+                {
+                    "name": "redirect",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function redirect(string url, int delay = 0)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "redirectJs",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function redirectJs(string url, int delay = 0)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "redirectAsset",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function redirectAsset(string url, int delay = 0)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "redirectConfirm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function redirectConfirm(string message,string url)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "confirm",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function confirm(string message,int delay=3)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "confirmMessages",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function confirmMessages(int delay=3) ->void",
+                    "returns": "void",
+                    "doc": ""
+                },
+                {
+                    "name": "getMessages",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getMessages() ->string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "flash",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function flash() ->void",
+                    "returns": "void",
+                    "doc": ""
+                },
+                {
+                    "name": "returnJSON",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function returnJSON(array content)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getModuleName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getModuleName()",
+                    "returns": null,
+                    "doc": "由属性 moduleName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getControllerName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getControllerName()",
+                    "returns": null,
+                    "doc": "由属性 controllerName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getActionName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getActionName()",
+                    "returns": null,
+                    "doc": "由属性 actionName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getActionParams",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getActionParams()",
+                    "returns": null,
+                    "doc": "由属性 actionParams 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setActionParams",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setActionParams(value)",
+                    "returns": null,
+                    "doc": "由属性 actionParams 的 {set} 访问器生成"
+                },
+                {
+                    "name": "getModelName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getModelName()",
+                    "returns": null,
+                    "doc": "由属性 modelName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getClassName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getClassName()",
+                    "returns": null,
+                    "doc": "由属性 className 的 {get} 访问器生成"
+                },
+                {
+                    "name": "getEvent",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getEvent()",
+                    "returns": null,
+                    "doc": "由属性 event 的 {get} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "_controller",
+                    "visibility": "private",
+                    "static": true,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "moduleName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "controllerName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "actionName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "actionParams",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "modelName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "\"\"",
+                    "doc": ""
+                },
+                {
+                    "name": "className",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "event",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 4
+        },
+        {
+            "fqn": "xqkeji\\mvc\\action\\Change",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Action",
+            "implements": [],
+            "file": "/xqkeji/mvc/action/Change.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function run()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getDeny()",
+                    "returns": null,
+                    "doc": "由属性 deny 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setDeny(value)",
+                    "returns": null,
+                    "doc": "由属性 deny 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "type",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "0",
+                    "doc": "type=0自动识别数据类型，type=1为整数，type=2为字符串。"
+                },
+                {
+                    "name": "deny",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\mvc\\action\\Delete",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Action",
+            "implements": [],
+            "file": "/xqkeji/mvc/action/Delete.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function run()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getDeny()",
+                    "returns": null,
+                    "doc": "由属性 deny 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setDeny(value)",
+                    "returns": null,
+                    "doc": "由属性 deny 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "deny",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\mvc\\action\\Display",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Action",
+            "implements": [],
+            "file": "/xqkeji/mvc/action/Display.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function run()",
+                    "returns": null,
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\mvc\\action\\b\\Delete",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Action",
+            "implements": [],
+            "file": "/xqkeji/mvc/action/b/Delete.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(<Controller> controller,array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function run()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getDeny()",
+                    "returns": null,
+                    "doc": "由属性 deny 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setDeny",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setDeny(value)",
+                    "returns": null,
+                    "doc": "由属性 deny 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "deny",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": "[]",
+                    "doc": ""
+                },
+                {
+                    "name": "requestErrorMessage",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "noDataMessage",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\mvc\\action\\tree\\Add",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Action",
+            "implements": [],
+            "file": "/xqkeji/mvc/action/tree/Add.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function run()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getResult",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getResult(var model) -> void",
+                    "returns": "void",
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\mvc\\action\\tree\\Admin",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "BaseAdmin",
+            "implements": [],
+            "file": "/xqkeji/mvc/action/tree/Admin.zep",
+            "doc": "",
+            "methods": [],
+            "properties": [
+                {
+                    "name": "pageSize",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "0",
+                    "doc": ""
+                },
+                {
+                    "name": "conditions",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[ \"parent_id\":\"58514b454a495f524f4f5430\", \"status\" :1 ]",
+                    "doc": ""
+                },
+                {
+                    "name": "order",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[ \"left_value\" :\"asc\" ]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\mvc\\action\\tree\\Move",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Action",
+            "implements": [],
+            "file": "/xqkeji/mvc/action/tree/Move.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "run",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function run()",
+                    "returns": null,
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 1
+        },
+        {
+            "fqn": "xqkeji\\mvc\\builder\\Model",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": null,
+            "implements": [],
+            "file": "/xqkeji/mvc/builder/Model.zep",
+            "doc": "模型构建器用于动态生成模型，可以选择是否编译成表单类文件",
+            "methods": [
+                {
+                    "name": "getModel",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getModel(var modelName=\"\",var moduleName=null)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "createModel",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function createModel(var filename,var className,var modelName)",
+                    "returns": null,
+                    "doc": ""
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 15
+        },
+        {
+            "fqn": "xqkeji\\mvc\\model\\Config",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Model",
+            "implements": [],
+            "file": "/xqkeji/mvc/model/Config.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "setEvent",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function setEvent(bool status=true)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getItem",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getItem(string key,string itemKey,var defaultValue=null)->var|null",
+                    "returns": "var|null",
+                    "doc": ""
+                },
+                {
+                    "name": "getItems",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function getItems() -> array",
+                    "returns": "array",
+                    "doc": ""
+                },
+                {
+                    "name": "get",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function get(string key)->var|null",
+                    "returns": "var|null",
+                    "doc": ""
+                },
+                {
+                    "name": "set",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function set(string key,var data)->boolean",
+                    "returns": "boolean",
+                    "doc": ""
+                },
+                {
+                    "name": "reset",
+                    "visibility": "public",
+                    "static": true,
+                    "signature": "public static function reset() -> void",
+                    "returns": "void",
+                    "doc": "把事件开关放回声明值，供 App:"
+                },
+                {
+                    "name": "afterWrite",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function afterWrite()",
+                    "returns": null,
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "field",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[\"key\",\"value\"]",
+                    "doc": ""
+                },
+                {
+                    "name": "openEvent",
+                    "visibility": "protected",
+                    "static": true,
+                    "accessors": "",
+                    "default": "true",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 3
+        },
+        {
+            "fqn": "xqkeji\\mvc\\model\\Model",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "\\xqkeji\\mongodb\\Model",
+            "implements": [],
+            "file": "/xqkeji/mvc/model/Model.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "afterDelete",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function afterDelete()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "deleteRelatedFiles",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function deleteRelatedFiles(string collection)",
+                    "returns": null,
+                    "doc": "删除本条记录关联的附件记录，并把磁盘上的文件一起删掉。"
+                }
+            ],
+            "properties": [],
+            "constants": [],
+            "used": 2
+        },
+        {
+            "fqn": "xqkeji\\mvc\\model\\Tree",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Model",
+            "implements": [],
+            "file": "/xqkeji/mvc/model/Tree.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "log",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function log(string message) {",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "writeLog",
+                    "visibility": "private",
+                    "static": false,
+                    "signature": "private function writeLog() {",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getRootId",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getRootId() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "beforeInsert",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function beforeInsert()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "beforeDelete",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function beforeDelete()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "move",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function move(string parent_id, string next_id = null)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getPath",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getPath()",
+                    "returns": null,
+                    "doc": "返回根节点到指定节点路径上的所有节点"
+                },
+                {
+                    "name": "getSubNodes",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getSubNodes()",
+                    "returns": null,
+                    "doc": "返回指定节点的直接子节点"
+                },
+                {
+                    "name": "getSubTree",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getSubTree(bool containRoot=true)",
+                    "returns": null,
+                    "doc": "返回指定节点为根的整个子节点树"
+                },
+                {
+                    "name": "getSubTreeIds",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getSubTreeIds(bool containRoot=true)->array",
+                    "returns": "array",
+                    "doc": ""
+                },
+                {
+                    "name": "getCatIds",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getCatIds(bool containRoot=true) -> array",
+                    "returns": "array",
+                    "doc": "返回当前节点及其子节点的编号"
+                },
+                {
+                    "name": "getCurrentLevelNodes",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getCurrentLevelNodes()",
+                    "returns": null,
+                    "doc": "获取指定节点同级别的所有节点"
+                },
+                {
+                    "name": "getAllNodes",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getAllNodes() {",
+                    "returns": null,
+                    "doc": "取得所有节点"
+                },
+                {
+                    "name": "getAllRows",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getAllRows() {",
+                    "returns": null,
+                    "doc": "取得所有记录"
+                },
+                {
+                    "name": "getAllTopNodes",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getAllTopNodes() {",
+                    "returns": null,
+                    "doc": "获取所有顶级节点（既 _#_ROOT_NODE_#_ 的直接子节点）"
+                },
+                {
+                    "name": "isTopNode",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function isTopNode()->boolean",
+                    "returns": "boolean",
+                    "doc": ""
+                },
+                {
+                    "name": "calcAllChildCount",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function calcAllChildCount() {",
+                    "returns": null,
+                    "doc": "计算所有子节点的总数"
+                },
+                {
+                    "name": "isLeaf",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function isLeaf() ->int",
+                    "returns": "int",
+                    "doc": ""
+                },
+                {
+                    "name": "hasChildren",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function hasChildren()",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "getCategoryName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getCategoryName(string cat_id , string nameField = \"name\" ) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getCategory",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getCategory(string cat_id) -> var",
+                    "returns": "var",
+                    "doc": ""
+                },
+                {
+                    "name": "getRootPath",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getRootPath(string cat_id,string route=\"list\",string nameField=\"name\",string target=\"_self\") -> string",
+                    "returns": "string",
+                    "doc": ""
+                }
+            ],
+            "properties": [
+                {
+                    "name": "field",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[\"name\",\"parent_id\",\"status\",\"depth\",\"left_value\",\"right_value\",\"create_time\",\"update_time\"]",
+                    "doc": ""
+                },
+                {
+                    "name": "debugLog",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [
+                {
+                    "name": "ROOT_NODE",
+                    "visibility": "public",
+                    "value": "\"58514b454a495f524f4f5430\"",
+                    "doc": ""
+                }
+            ],
+            "used": 1
+        }
+    ]
+}
