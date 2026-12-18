@@ -6,3 +6,13 @@
 # 其余文件（php 等）不加规则，保持各平台 autocrlf 的原有行为，避免整仓重规范化。
 *.sh text eol=lf
 .githooks/* text eol=lf
+
+# docs/*.json 是 bin/agentdoc.php 的产物，改动只该来自重跑生成器：
+# 锁 LF 保证跨平台字节一致（--check 虽按解码后的结构比，落盘的 diff 仍会因换行整篇翻页），
+# linguist-generated 让 GitHub 默认折叠这些 diff。
+docs/*.json text eol=lf linguist-generated=true
+
+# 生成器与 AGENTS.md 要在 Windows 宿主和 Linux 容器里读同一份字节：
+# CRLF 会让行尾 \r 进到正则捕获与产物里，区块 diff 也会被换行改动盖掉真实内容。
+bin/*.php text eol=lf
+AGENTS.md text eol=lf
