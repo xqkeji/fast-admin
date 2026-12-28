@@ -3,6 +3,16 @@
 按版本记录本项目的变更，新版本在上。
 段落由 `bin/release.sh` 在打标签时按提交记录自动生成，需要补充说明可以直接改这个文件。
 
+## v1.1.14 - 2026-12-28
+
+### 文档
+
+- 按 1.6.5 重建三份清单与 AGENTS 区块 —— xqkeji-api 的 ext_version/source_tag 抬到 1.6.5（宿主已换装，源仓 ref 9571af6）… (`4e84c8b`)
+
+### 其他
+
+- 装机产物 runtime 的落盘项全部排除，入口补 XQ_CACHE_TTL 的可发现性 —— .gitignore 原先只挡 session 与 rr-uploads，装完模块后 runtime/app/cache（框架配置缓存快照）、runtime/composer（生成器的当前上下文）… (`8cd3409`)
+
 ## v1.1.13 - 2026-12-18
 
 ### 修复
