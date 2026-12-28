@@ -129,15 +129,15 @@ stderr 与 stdout **分流**——并流会把「扫描目录不存在」这类�
 
 <!-- BEGIN xqkeji-api -->
 <!-- 由 bin/agentdoc.php 生成，勿手改 -->
-出处：`xqkeji` 1.3.25 / 72e8bbf / 标签 1.3.25
+出处：`xqkeji` 1.6.5 / 9571af6 / 标签 1.6.5
 
 | 类 | 公开方法 | 被 app 引用 | 说明 |
 |---|--:|--:|---|
 | `xqkeji\form\element\ListItem` | 9 | 40 | TableHtml |
 | `xqkeji\mvc\builder\Model` | 1 | 15 | 模型构建器用于动态生成模型，可以选择是否编译成表单类文件 |
 | `xqkeji\form\element\Text` | 1 | 13 | AbstractElement |
+| `xqkeji\form\Form` | 1 | 10 | This component allows to build forms using an object-oriented interface |
 | `xqkeji\form\element\ListFoot` | 2 | 8 | TableElement |
-| `xqkeji\form\Form` | 1 | 8 | This component allows to build forms using an object-oriented interface |
 | `xqkeji\form\Table` | 17 | 7 | AbstractForm |
 | `xqkeji\form\element\Button` | 1 | 7 | Component INPUT[type=submit] for forms |
 | `xqkeji\App` | 29 | 6 |  |
@@ -154,12 +154,12 @@ stderr 与 stdout **分流**——并流会把「扫描目录不存在」这类�
 
 <!-- BEGIN app-inventory -->
 <!-- 由 bin/agentdoc.php 生成，勿手改 -->
-出处：本仓 1cdf965；扫描目录 ../xq-app-base/src,../xq-app-admin/src,app
+出处：本仓 8cd3409；扫描目录 ../xq-app-base/src,../xq-app-admin/src,app
 
 | 角色 | 数量 | 代表类 |
 |---|--:|---|
-| form | 80 | `xqkeji\app\admin\form\ChangePassword` |
-| table | 67 | `xqkeji\app\admin\table\Attach` |
+| form | 85 | `xqkeji\app\admin\form\ChangePassword` |
+| table | 68 | `xqkeji\app\admin\table\Attach` |
 | composer | 2 | `xqkeji\app\admin\composer\Install` |
 | controller | 14 | `xqkeji\app\admin\controller\Doc` |
 | event | 1 | `xqkeji\app\admin\event\Dept` |
@@ -175,22 +175,22 @@ stderr 与 stdout **分流**——并流会把「扫描目录不存在」这类�
 
 | 包 | 标签 | 站点目录 | window 全局 | README 契约小节 |
 |---|---|---|---|---|
-| `xqkeji/xq-res-admin-layout` | v1.1.8 | www/asset/xq-admin-layout | xqAddTab |  |
-| `xqkeji/xq-res-admin-page` | v1.2.1 | www/asset/xq-admin-page | xqConfirm xqMask xqUnMask |  |
+| `xqkeji/xq-res-admin-layout` | v1.1.9 | www/asset/xq-admin-layout | xqAddTab |  |
+| `xqkeji/xq-res-admin-page` | v1.7.4 | www/asset/xq-admin-page | xqConfirm xqMask xqRows xqUnMask |  |
 | `xqkeji/xq-res-bootstrap` | v1.0.6 | www/asset/bootstrap |  |  |
 | `xqkeji/xq-res-bootstrap-fileinput` | v1.0.6 | www/asset/bootstrap-fileinput |  |  |
 | `xqkeji/xq-res-bootstrap-icons` | v1.0.5 | www/asset/bootstrap-icons |  |  |
 | `xqkeji/xq-res-bootstrap-select` | v1.0.7 | www/asset/bootstrap-select |  |  |
-| `xqkeji/xq-res-click-captcha` | v1.0.9 | www/asset/xq-click-captcha | xqClickCaptcha | 3：接口契约、宿主表单复位契约 |
+| `xqkeji/xq-res-click-captcha` | v2.1.7 | www/asset/xq-click-captcha | xqClickCaptcha | 3：接口契约、宿主表单复位契约 |
 | `xqkeji/xq-res-hugerte` | v1.0.4 | www/asset/hugerte |  |  |
-| `xqkeji/xq-res-image-captcha` | v1.0.3 | www/asset/xq-image-captcha | xqImageCaptcha | 3：接口契约、宿主表单复位契约 |
+| `xqkeji/xq-res-image-captcha` | v2.1.1 | www/asset/xq-image-captcha | xqImageCaptcha | 3：接口契约、宿主表单复位契约 |
 | `xqkeji/xq-res-jquery` | v1.0.5 | www/asset/jquery |  |  |
 | `xqkeji/xq-res-overlayscrollbars` | v1.0.5 | www/asset/overlayscrollbars |  |  |
-| `xqkeji/xq-res-rows` | v1.0.2 | www/asset/xq-rows | xqConfirm xqRows | 1：标记契约 |
-| `xqkeji/xq-res-slide-captcha` | v1.0.8 | www/asset/xq-slide-captcha | xqSlideCaptcha | 3：接口契约、宿主表单复位契约 |
-| `xqkeji/xq-res-tab-form` | v1.0.6 | www/asset/xq-tab-form |  |  |
+| `xqkeji/xq-res-rows` | v1.0.3 | www/asset/xq-rows | xqConfirm xqRows | 1：标记契约 |
+| `xqkeji/xq-res-slide-captcha` | v2.1.6 | www/asset/xq-slide-captcha | xqSlideCaptcha | 3：接口契约、宿主表单复位契约 |
+| `xqkeji/xq-res-tab-form` | v1.0.10 | www/asset/xq-tab-form |  |  |
 | `xqkeji/xq-res-tinymce` | v1.0.7 | www/asset/tinymce |  |  |
-| `xqkeji/xq-res-treegrid` | v1.0.10 | www/asset/xq-treegrid | xqConfirm xqTreegrid |  |
-| `xqkeji/xq-res-xq-confirm` | v1.0.4 | www/asset/xq-confirm | xqConfirm |  |
-| `xqkeji/xq-res-xq-mask` | v1.0.4 | www/asset/xq-mask | xqMask xqUnMask |  |
+| `xqkeji/xq-res-treegrid` | v1.0.11 | www/asset/xq-treegrid | xqConfirm xqTreegrid |  |
+| `xqkeji/xq-res-xq-confirm` | v1.0.15 | www/asset/xq-confirm | xqConfirm |  |
+| `xqkeji/xq-res-xq-mask` | v1.0.9 | www/asset/xq-mask | xqMask xqUnMask |  |
 <!-- END js-assets -->

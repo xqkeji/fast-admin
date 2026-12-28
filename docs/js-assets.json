@@ -4,7 +4,7 @@
         "source": {
             "repo": "xq-res"
         },
-        "generated": "2026-12-18T00:55:20+00:00",
+        "generated": "2026-12-28T00:48:18+00:00",
         "counts": {
             "packages": 18,
             "with_contract": 4
@@ -14,8 +14,8 @@
         {
             "package": "xqkeji/xq-res-admin-layout",
             "dir": "xq-res-admin-layout",
-            "tag": "v1.1.8",
-            "ref": "5033618",
+            "tag": "v1.1.9",
+            "ref": "d2b5c94",
             "site_path": [
                 "www/asset/xq-admin-layout"
             ],
@@ -28,14 +28,15 @@
         {
             "package": "xqkeji/xq-res-admin-page",
             "dir": "xq-res-admin-page",
-            "tag": "v1.2.1",
-            "ref": "b019e76",
+            "tag": "v1.7.4",
+            "ref": "f5a95a5",
             "site_path": [
                 "www/asset/xq-admin-page"
             ],
             "globals": [
                 "xqConfirm",
                 "xqMask",
+                "xqRows",
                 "xqUnMask"
             ],
             "contract_sections": [],
@@ -92,8 +93,8 @@
         {
             "package": "xqkeji/xq-res-click-captcha",
             "dir": "xq-res-click-captcha",
-            "tag": "v1.0.9",
-            "ref": "a833ed9",
+            "tag": "v2.1.7",
+            "ref": "0d99e22",
             "site_path": [
                 "www/asset/xq-click-captcha"
             ],
@@ -122,8 +123,8 @@
         {
             "package": "xqkeji/xq-res-image-captcha",
             "dir": "xq-res-image-captcha",
-            "tag": "v1.0.3",
-            "ref": "fbab77a",
+            "tag": "v2.1.1",
+            "ref": "952a3d8",
             "site_path": [
                 "www/asset/xq-image-captcha"
             ],
@@ -164,8 +165,8 @@
         {
             "package": "xqkeji/xq-res-rows",
             "dir": "xq-res-rows",
-            "tag": "v1.0.2",
-            "ref": "8976b74",
+            "tag": "v1.0.3",
+            "ref": "a8de23f",
             "site_path": [
                 "www/asset/xq-rows"
             ],
@@ -181,8 +182,8 @@
         {
             "package": "xqkeji/xq-res-slide-captcha",
             "dir": "xq-res-slide-captcha",
-            "tag": "v1.0.8",
-            "ref": "14bb630",
+            "tag": "v2.1.6",
+            "ref": "2a5b2ca",
             "site_path": [
                 "www/asset/xq-slide-captcha"
             ],
@@ -199,8 +200,8 @@
         {
             "package": "xqkeji/xq-res-tab-form",
             "dir": "xq-res-tab-form",
-            "tag": "v1.0.6",
-            "ref": "1647378",
+            "tag": "v1.0.10",
+            "ref": "c6a377f",
             "site_path": [
                 "www/asset/xq-tab-form"
             ],
@@ -223,8 +224,8 @@
         {
             "package": "xqkeji/xq-res-treegrid",
             "dir": "xq-res-treegrid",
-            "tag": "v1.0.10",
-            "ref": "87c5499",
+            "tag": "v1.0.11",
+            "ref": "6a5411e",
             "site_path": [
                 "www/asset/xq-treegrid"
             ],
@@ -238,8 +239,8 @@
         {
             "package": "xqkeji/xq-res-xq-confirm",
             "dir": "xq-res-xq-confirm",
-            "tag": "v1.0.4",
-            "ref": "e404788",
+            "tag": "v1.0.15",
+            "ref": "4791aff",
             "site_path": [
                 "www/asset/xq-confirm"
             ],
@@ -252,8 +253,8 @@
         {
             "package": "xqkeji/xq-res-xq-mask",
             "dir": "xq-res-xq-mask",
-            "tag": "v1.0.4",
-            "ref": "a5037ac",
+            "tag": "v1.0.9",
+            "ref": "31165d0",
             "site_path": [
                 "www/asset/xq-mask"
             ],

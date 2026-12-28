@@ -3,19 +3,19 @@
         "generator": "fast-admin/bin/agentdoc.php -> xqkeji/tools/agentdoc.php",
         "mode": "zep-source",
         "source_repo": "xqkeji",
-        "ext_version": "1.3.25",
-        "source_ref": "72e8bbf42e813d33046b2a8de6a983f448162475",
-        "source_tag": "1.3.25",
-        "generated": "2026-12-18T00:55:19+00:00",
+        "ext_version": "1.6.5",
+        "source_ref": "9571af648f0ce67f98525615b33586d9c9abfc96",
+        "source_tag": "1.6.5",
+        "generated": "2026-12-28T00:48:14+00:00",
         "counts": {
-            "classes": 48,
-            "methods": 257
+            "classes": 51,
+            "methods": 283
         },
         "source": {
             "repo": "xqkeji",
-            "ref": "72e8bbf42e813d33046b2a8de6a983f448162475",
-            "tag": "1.3.25",
-            "version": "1.3.25"
+            "ref": "9571af648f0ce67f98525615b33586d9c9abfc96",
+            "tag": "1.6.5",
+            "version": "1.6.5"
         }
     },
     "classes": [
@@ -688,7 +688,7 @@
             ],
             "properties": [],
             "constants": [],
-            "used": 8
+            "used": 10
         },
         {
             "fqn": "xqkeji\\form\\TabForm",
@@ -1837,6 +1837,70 @@
             "used": 40
         },
         {
+            "fqn": "xqkeji\\form\\element\\ListSelectModel",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "ListItem",
+            "implements": [],
+            "file": "/xqkeji/form/element/ListSelectModel.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "format",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function format(var value) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getModelName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getModelName()",
+                    "returns": null,
+                    "doc": "由属性 modelName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setModelName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setModelName(value)",
+                    "returns": null,
+                    "doc": "由属性 modelName 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "attrs",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[ \"style\": \"min-width:120px;\" ]",
+                    "doc": ""
+                },
+                {
+                    "name": "modelName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
             "fqn": "xqkeji\\form\\element\\Number",
             "kind": "class",
             "abstract": false,
@@ -2107,6 +2171,118 @@
             "used": 1
         },
         {
+            "fqn": "xqkeji\\form\\element\\Scope",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "AbstractElement",
+            "implements": [],
+            "file": "/xqkeji/form/element/Scope.zep",
+            "doc": "数据权限授权元素",
+            "methods": [
+                {
+                    "name": "renderElement",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function renderElement() -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "rowRules",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function rowRules(var catalog,var etype,var module,var controller,var actions)->array",
+                    "returns": "array",
+                    "doc": "本控制器要在页面上出现的行："
+                },
+                {
+                    "name": "renderRows",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function renderRows(var name,var values,var rules,var cu,var module,var controller)->string",
+                    "returns": "string",
+                    "doc": "一个控制器一行："
+                },
+                {
+                    "name": "renderAction",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function renderAction(var name,var values,var url,var rule,var module,var controller)->string",
+                    "returns": "string",
+                    "doc": "方法档一格："
+                },
+                {
+                    "name": "renderSelect",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function renderSelect(var name,var values,var url,var rule)->string",
+                    "returns": "string",
+                    "doc": "一档下拉："
+                },
+                {
+                    "name": "unsetText",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function unsetText(var label)->string",
+                    "returns": "string",
+                    "doc": "控制器档空值的标签："
+                },
+                {
+                    "name": "moduleSelect",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function moduleSelect(var modes)->string",
+                    "returns": "string",
+                    "doc": "模块档："
+                },
+                {
+                    "name": "rowText",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function rowText(var url,var module,var controller)->string",
+                    "returns": "string",
+                    "doc": "行名用权限页的现成词条："
+                },
+                {
+                    "name": "optionText",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function optionText(var className,var optKey) -> string",
+                    "returns": "string",
+                    "doc": "可选项的界面名取自范围类自己的 text()；类名写错时退回键名，"
+                },
+                {
+                    "name": "scopeText",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function scopeText(var className)->string",
+                    "returns": "string",
+                    "doc": "取范围类自带的界面名，解析不了就记一个空串，同一次渲染不再重复探测这个类"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "type",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"admin\"",
+                    "doc": ""
+                },
+                {
+                    "name": "labels",
+                    "visibility": "protected",
+                    "static": true,
+                    "accessors": "",
+                    "default": "[]",
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
+        },
+        {
             "fqn": "xqkeji\\form\\element\\Select",
             "kind": "class",
             "abstract": false,
@@ -2177,6 +2353,94 @@
             ],
             "constants": [],
             "used": 3
+        },
+        {
+            "fqn": "xqkeji\\form\\element\\SelectModel",
+            "kind": "class",
+            "abstract": false,
+            "final": false,
+            "extends": "Select",
+            "implements": [],
+            "file": "/xqkeji/form/element/SelectModel.zep",
+            "doc": "",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function __construct(array propertys=[])",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
+                    "name": "beforeRender",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function beforeRender() -> void",
+                    "returns": "void",
+                    "doc": ""
+                },
+                {
+                    "name": "getTreePrefix",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getTreePrefix(int depth) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "getModelName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "getModelName()",
+                    "returns": null,
+                    "doc": "由属性 modelName 的 {get} 访问器生成"
+                },
+                {
+                    "name": "setModelName",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "setModelName(value)",
+                    "returns": null,
+                    "doc": "由属性 modelName 的 {set} 访问器生成"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "attrs",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "[ \"class\": \"form-select\" ]",
+                    "doc": ""
+                },
+                {
+                    "name": "isSearch",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "false",
+                    "doc": ""
+                },
+                {
+                    "name": "template",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"@row\"",
+                    "doc": ""
+                },
+                {
+                    "name": "modelName",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "get,set",
+                    "default": null,
+                    "doc": ""
+                }
+            ],
+            "constants": [],
+            "used": 1
         },
         {
             "fqn": "xqkeji\\form\\element\\SlideCaptcha",
@@ -2704,6 +2968,62 @@
                     "doc": ""
                 },
                 {
+                    "name": "getScope",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function getScope()",
+                    "returns": null,
+                    "doc": "解析本动作的数据权限范围，没有范围时返回 null"
+                },
+                {
+                    "name": "applyScope",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function applyScope(var model) -> void",
+                    "returns": "void",
+                    "doc": "把范围绑到模型上"
+                },
+                {
+                    "name": "isScopeOwned",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function isScopeOwned(var row) -> bool",
+                    "returns": "bool",
+                    "doc": "单行归属判定，供批量动作逐行跳过："
+                },
+                {
+                    "name": "checkScopeOwner",
+                    "visibility": "public",
+                    "static": false,
+                    "signature": "public function checkScopeOwner(var row) -> void",
+                    "returns": "void",
+                    "doc": "越权直接 403。"
+                },
+                {
+                    "name": "grantedScope",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function grantedScope()",
+                    "returns": null,
+                    "doc": "按角色授权取本动作的数据权限范围，取不到返回 null"
+                },
+                {
+                    "name": "pickGrant",
+                    "visibility": "protected",
+                    "static": true,
+                    "signature": "protected static function pickGrant(var granted, var key, var options) -> string",
+                    "returns": "string",
+                    "doc": ""
+                },
+                {
+                    "name": "makeScope",
+                    "visibility": "protected",
+                    "static": false,
+                    "signature": "protected function makeScope(var scopeName)",
+                    "returns": null,
+                    "doc": ""
+                },
+                {
                     "name": "getXqApi",
                     "visibility": "public",
                     "static": false,
@@ -2848,6 +3168,30 @@
                     "accessors": "",
                     "default": "[]",
                     "doc": "权限用户id,键值对,'member'=>'member_id','admin'=>'admin_id'"
+                },
+                {
+                    "name": "dataScope",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "\"\"",
+                    "doc": "数据权限范围："
+                },
+                {
+                    "name": "scopeObject",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": null,
+                    "doc": ""
+                },
+                {
+                    "name": "scopeLoaded",
+                    "visibility": "protected",
+                    "static": false,
+                    "accessors": "",
+                    "default": "0",
+                    "doc": ""
                 },
                 {
                     "name": "redirectUrl",

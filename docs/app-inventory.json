@@ -4,14 +4,14 @@
         "mode": "php-source",
         "source": {
             "repo": "fast-admin",
-            "ref": "1cdf96563495a7c54c3b45ce388247ca50c6b649",
-            "tag": "v1.1.12",
+            "ref": "8cd3409ba323f41311c6bfd38b62454d51f8e528",
+            "tag": "v1.1.13",
             "version": ""
         },
         "scanned": "../xq-app-base/src,../xq-app-admin/src,app",
-        "generated": "2026-12-18T00:55:19+00:00",
+        "generated": "2026-12-28T00:48:14+00:00",
         "counts": {
-            "classes": 169,
+            "classes": 175,
             "roles": 7
         }
     },
@@ -250,6 +250,24 @@
             "methods": []
         },
         {
+            "fqn": "xqkeji\\app\\admin\\form\\Twofactor",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/Twofactor.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\Twofactorunbind",
+            "kind": "class",
+            "extends": "Form",
+            "role": "form",
+            "file": "form/Twofactorunbind.php",
+            "doc": "管理员解绑某个账号的二次验证。",
+            "methods": []
+        },
+        {
             "fqn": "xqkeji\\app\\admin\\form\\User",
             "kind": "class",
             "extends": "TabForm",
@@ -382,6 +400,15 @@
             "extends": "Text",
             "role": "form",
             "file": "form/element/Phone.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\form\\element\\SelectDept",
+            "kind": "class",
+            "extends": "SelectModel",
+            "role": "form",
+            "file": "form/element/SelectDept.php",
             "doc": "",
             "methods": []
         },
@@ -673,6 +700,15 @@
             "extends": "ListItem",
             "role": "table",
             "file": "table/element/PhoneDept.php",
+            "doc": "",
+            "methods": []
+        },
+        {
+            "fqn": "xqkeji\\app\\admin\\table\\element\\SelectDept",
+            "kind": "class",
+            "extends": "ListSelectModel",
+            "role": "table",
+            "file": "table/element/SelectDept.php",
             "doc": "",
             "methods": []
         },
@@ -1033,6 +1069,17 @@
             ]
         },
         {
+            "fqn": "xqkeji\\app\\base\\form\\element\\Scope",
+            "kind": "class",
+            "extends": "BaseScope",
+            "role": "form",
+            "file": "form/element/Scope.php",
+            "doc": "",
+            "methods": [
+                "getMissedValue"
+            ]
+        },
+        {
             "fqn": "xqkeji\\app\\base\\form\\element\\SearchKey",
             "kind": "class",
             "extends": "Text",
@@ -1239,6 +1286,17 @@
             "extends": null,
             "role": "form",
             "file": "form/template/Row.php",
+            "doc": "",
+            "methods": [
+                "getTemplate"
+            ]
+        },
+        {
+            "fqn": "xqkeji\\app\\base\\form\\template\\Scope",
+            "kind": "class",
+            "extends": null,
+            "role": "form",
+            "file": "form/template/Scope.php",
             "doc": "",
             "methods": [
                 "getTemplate"
