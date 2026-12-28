@@ -25,6 +25,9 @@ use xqkeji\session\Manager as SessionManager;
 // 与 www/index.php:2,4 同值：改那里要改这里，否则常驻与 FPM 两条路的时区和异常详略有差
 date_default_timezone_set('Asia/Shanghai');
 define('XQ_DEVELOP', true);
+// 与 www/index.php 同：配置缓存的有界陈旧上限（秒），需 xqkeji 扩展 >= 1.6.5。
+// 常驻进程里 App::reset() 每轮新建配置缓存实例，所以这个上限每轮都会重新判定
+// define('XQ_CACHE_TTL', 600);
 
 const APP_ROOT = __DIR__;
 // C 请求初始化器对 SCRIPT_FILENAME 做 realpath，取不到就 zend_error(E_ERROR) 杀整个 worker，

@@ -6,6 +6,10 @@
 /vendor/**
 /runtime/session/**
 /runtime/rr-uploads/**
+/runtime/app/**
+/runtime/composer/**
+/runtime/tree/**
+/runtime/*.log
 /www/asset/**
 /www/upload/**
 !/www/asset/.gitkeep
