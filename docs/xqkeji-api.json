@@ -3,19 +3,19 @@
         "generator": "fast-admin/bin/agentdoc.php -> xqkeji/tools/agentdoc.php",
         "mode": "zep-source",
         "source_repo": "xqkeji",
-        "ext_version": "1.6.6",
-        "source_ref": "0d2f6cd59d99a735ecffd3038d98e2fcdee3ce64",
-        "source_tag": "1.6.6",
-        "generated": "2026-12-28T01:52:30+00:00",
+        "ext_version": "1.6.7",
+        "source_ref": "1da4067b4beaa1db3cfe16900573630788d6c746",
+        "source_tag": "1.6.7",
+        "generated": "2026-12-29T03:34:37+00:00",
         "counts": {
             "classes": 51,
             "methods": 283
         },
         "source": {
             "repo": "xqkeji",
-            "ref": "0d2f6cd59d99a735ecffd3038d98e2fcdee3ce64",
-            "tag": "1.6.6",
-            "version": "1.6.6"
+            "ref": "1da4067b4beaa1db3cfe16900573630788d6c746",
+            "tag": "1.6.7",
+            "version": "1.6.7"
         }
     },
     "classes": [
