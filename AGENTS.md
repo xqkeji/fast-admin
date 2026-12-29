@@ -76,7 +76,7 @@ stderr 与 stdout **分流**——并流会把「扫描目录不存在」这类�
 |---|---|---|---|
 | 框架源码仓 | `../../xqkeji`｜`XQ_EXT_REPO` | `xqkeji-api.json`：中文 docblock、全量成员（含 protected、`{get,set}` 展开）、`used` 的排序依据 | 退回 `reflection`（前提是本进程装载了扩展，否则 `unavailable`）：只有本类 public 方法，`doc`/`used` 恒空 → §7 只剩「按方法数取前 15」 |
 | 应用侧引用扫描 | `../xq-app-base/src,../xq-app-admin/src,app`｜`XQ_APP_REPOS` | 两处：框架清单的 `used` 计数（决定 §7 取舍）**和** §8「角色\|数量\|代表类」整块 | §8 少一块来源；全都不存在时 `used` 无出处，源码模式返回 0 个类并告警 |
-| 前端资产包 | `../../xq-res`｜`XQ_RES_DIR` | `js-assets.json` 的五列：包 / 标签 / 站点目录 / `window` 全局 / README 契约小节 | §9 只剩一行提示，五列一起没（契约列 17 包里只有 3 包有） |
+| 前端资产包 | `../../xq-res`｜`XQ_RES_DIR` | `js-assets.json` 的五列：包 / 标签 / 站点目录 / `window` 全局 / README 契约小节 | §9 只剩一行提示，五列一起没（契约列 18 包里只有 4 包有） |
 
 装机后同一份信息在哪：
 
@@ -154,7 +154,7 @@ stderr 与 stdout **分流**——并流会把「扫描目录不存在」这类�
 
 <!-- BEGIN app-inventory -->
 <!-- 由 bin/agentdoc.php 生成，勿手改 -->
-出处：本仓 d15b5ab；扫描目录 ../xq-app-base/src,../xq-app-admin/src,app
+出处：本仓 992cc64；扫描目录 ../xq-app-base/src,../xq-app-admin/src,app
 
 | 角色 | 数量 | 代表类 |
 |---|--:|---|
