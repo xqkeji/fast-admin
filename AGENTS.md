@@ -129,7 +129,7 @@ stderr 与 stdout **分流**——并流会把「扫描目录不存在」这类�
 
 <!-- BEGIN xqkeji-api -->
 <!-- 由 bin/agentdoc.php 生成，勿手改 -->
-出处：`xqkeji` 1.6.7 / 1da4067 / 标签 1.6.7
+出处：`xqkeji` 1.6.8 / 203fe0b / 标签 1.6.8
 
 | 类 | 公开方法 | 被 app 引用 | 说明 |
 |---|--:|--:|---|
@@ -154,7 +154,7 @@ stderr 与 stdout **分流**——并流会把「扫描目录不存在」这类�
 
 <!-- BEGIN app-inventory -->
 <!-- 由 bin/agentdoc.php 生成，勿手改 -->
-出处：本仓 992cc64；扫描目录 ../xq-app-base/src,../xq-app-admin/src,app
+出处：本仓 6cc58e6；扫描目录 ../xq-app-base/src,../xq-app-admin/src,app
 
 | 角色 | 数量 | 代表类 |
 |---|--:|---|
