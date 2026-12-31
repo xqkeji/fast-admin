@@ -12,7 +12,7 @@
 | `psr-worker.php` + `.rr.yaml` | RoadRunner 常驻入口与契约，**注释即文档** | 是 |
 | `app/<模块>/` | 业务模块（示例模块 `app/example`） | 是 |
 | `app/composer/Install.php` | `composer create-project` 末尾的交互装机（生成 `config/container.php`） | 是 |
-| `config/{param,event,midware}.php` | 全局参数、事件、中间件 | 是 |
+| `config/{param,event,midware,router}.php` | 全局参数、事件、中间件、**站点入口路由**（`/` 由站点自己声明，需扩展 ≥ 1.6.9；旧版不读） | 是 |
 | `config/{container,loader,composer}.php` | **装机时生成**，`.gitignore` 排除 | 否 |
 | `www/asset/`、`www/upload/`、`resource/`、`vendor/` | 运行时目录，只留 `.gitkeep` | 否 |
 | `docs/*.json` | 由 `bin/agentdoc.php` 生成的清单 | 是（生成物） |
@@ -26,6 +26,9 @@
 骨架目录是空的，**形状写在文件头注释里**：`config/router.php` 给了 `rule/handler/host/method`
 四键与 `[2]@[3]` 占位符语法，`lang/zh_cn.php` 给了 `{模块} {页面} {动作}` 的键约定。新增页面先照抄注释，
 不要凭 PHP 习惯造新键。控制器动作放在 `controller/action/`，由框架的 `mvc\Action` 体系调度。
+
+根路径 `/` 由站点根的 `config/router.php`（§1 那一格）声明，模块不注册 `/`：静态路由后注册的赢、
+动态的先注册的赢，方向相反，只有这个全局文件被框架放在两头都赢的位置。换门面就是改那一行的 `handler`。
 
 ## 3. 双入口：改行为要先认准是哪条路
 
